@@ -8,3 +8,7 @@ uploads/
 .vscode/
 Thumbs.db
 .DS_Store
+
+# Documents du rapport (pas le code de l'application)
+rapport_pfe.html
+CAHIER_DES_CHARGES.md

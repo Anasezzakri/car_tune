@@ -1,0 +1,10 @@
+# Fichier de configuration (contient les infos de la base de données)
+config.php
+
+# Fichiers uploadés par les utilisateurs (photos privées)
+uploads/
+
+# Fichiers système / éditeur
+.vscode/
+Thumbs.db
+.DS_Store

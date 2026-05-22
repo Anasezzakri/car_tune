@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport PFE – CarMaintenance</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#ccc;font-family:'Times New Roman',serif;font-size:12pt;color:#222;}
+.page{width:210mm;min-height:297mm;background:#fff;margin:10px auto;padding:20mm 22mm 20mm 25mm;position:relative;page-break-after:always;overflow:hidden;}
+@media print{body{background:#fff;}.page{margin:0;padding:20mm 22mm 20mm 25mm;box-shadow:none;}}
+.page-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1a3a6b;padding-bottom:5px;margin-bottom:18px;font-size:9pt;color:#555;}
+.page-header .logo-text{font-weight:bold;color:#1a3a6b;font-size:10pt;}
+.page-footer{position:absolute;bottom:12mm;left:25mm;right:22mm;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1a3a6b;padding-top:5px;font-size:9pt;color:#777;}
+.page-footer .page-num{background:#1a3a6b;color:#fff;padding:2px 8px;border-radius:10px;font-size:9pt;}
+.partie-banner{width:calc(100% + 47mm);margin-left:-25mm;margin-top:-20mm;min-height:297mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40mm 30mm;position:relative;}
+.banner-p1{background:linear-gradient(135deg,#1a3a6b 0%,#2d6a9f 100%);}
+.banner-p2{background:linear-gradient(135deg,#1a3a6b 0%,#4a235a 100%);}
+.banner-p3{background:linear-gradient(135deg,#1a3a6b 0%,#1a6b3a 100%);}
+.partie-banner h1{font-size:52pt;color:rgba(255,255,255,0.15);font-weight:900;letter-spacing:5px;text-transform:uppercase;margin-bottom:20px;}
+.partie-banner h2{font-size:22pt;color:#fff;font-weight:bold;text-transform:uppercase;letter-spacing:3px;border-top:3px solid rgba(255,255,255,0.5);border-bottom:3px solid rgba(255,255,255,0.5);padding:15px 30px;margin-bottom:20px;}
+.partie-banner p{color:rgba(255,255,255,0.8);font-size:13pt;font-style:italic;}
+.partie-banner .part-num{font-size:90pt;color:rgba(255,255,255,0.08);font-weight:900;position:absolute;bottom:20mm;right:25mm;}
+h1.chapter{font-size:18pt;color:#1a3a6b;border-bottom:3px solid #1a3a6b;padding-bottom:6px;margin-bottom:18px;text-transform:uppercase;letter-spacing:1px;}
+h2.section{font-size:14pt;color:#2d6a9f;margin:16px 0 8px 0;border-left:4px solid #2d6a9f;padding-left:10px;}
+h3.subsection{font-size:12pt;color:#1a3a6b;margin:12px 0 6px 0;font-style:italic;}
+p{text-align:justify;line-height:1.7;margin-bottom:10px;}
+ul,ol{margin:8px 0 10px 20px;line-height:1.7;}
+li{margin-bottom:4px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5pt;}
+th{background:#1a3a6b;color:#fff;padding:7px 10px;text-align:left;}
+td{padding:6px 10px;border:1px solid #ccc;}
+tr:nth-child(even) td{background:#f0f4fb;}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:257mm;text-align:center;}
+.cover-top{width:100%;display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:10px;border-bottom:3px solid #1a3a6b;}
+.cover-school{text-align:left;font-size:10.5pt;line-height:1.5;color:#333;}
+.cover-school strong{font-size:13pt;color:#1a3a6b;}
+.cover-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0;}
+.cover-badge{background:#1a3a6b;color:#fff;padding:8px 30px;border-radius:25px;font-size:11pt;letter-spacing:2px;text-transform:uppercase;margin-bottom:25px;}
+.cover-title-box{border:3px solid #1a3a6b;border-radius:8px;padding:20px 30px;margin:15px 0;}
+.cover-title-box h1{font-size:26pt;color:#1a3a6b;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.cover-title-box .subtitle{font-size:14pt;color:#2d6a9f;font-style:italic;}
+.cover-divider{width:80px;height:4px;background:#1a3a6b;margin:15px auto;}
+.cover-info{background:#f0f4fb;border-radius:8px;padding:15px 25px;margin:10px 0;width:100%;text-align:left;}
+.cover-info table{margin:0;}
+.cover-info td{border:none;padding:4px 10px;background:transparent;}
+.cover-bottom{width:100%;border-top:3px solid #1a3a6b;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:10pt;color:#555;}
+.screenshot-box{border:3px dashed #e67e22;border-radius:8px;padding:20px;margin:15px 0;background:#fffbf5;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.screenshot-box .sc-icon{font-size:30pt;margin-bottom:8px;}
+.screenshot-box .sc-title{font-size:12pt;font-weight:bold;color:#e67e22;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.screenshot-box .sc-desc{font-size:10.5pt;color:#555;font-style:italic;margin-bottom:8px;text-align:center;}
+.screenshot-box .sc-note{font-size:9pt;color:#888;background:#f5f5f5;border-radius:4px;padding:5px 10px;display:inline-block;}
+.screenshot-box-lg{min-height:120mm;}
+.screenshot-box-md{min-height:85mm;}
+.screenshot-box-sm{min-height:50mm;}
+.info-box{background:#e8f4fd;border-left:4px solid #2d6a9f;padding:10px 15px;margin:12px 0;border-radius:0 6px 6px 0;}
+.warn-box{background:#fff9e6;border-left:4px solid #f39c12;padding:10px 15px;margin:12px 0;border-radius:0 6px 6px 0;}
+.success-box{background:#eafaf1;border-left:4px solid #27ae60;padding:10px 15px;margin:12px 0;border-radius:0 6px 6px 0;}
+.gantt-table th{font-size:9pt;padding:5px 4px;}
+.gantt-table td{font-size:9pt;padding:4px;text-align:center;}
+.gantt-done{background:#27ae60;color:#fff;border-radius:3px;}
+.entity-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+.entity{border:2px solid #1a3a6b;border-radius:6px;overflow:hidden;font-size:9.5pt;}
+.entity-header{background:#1a3a6b;color:#fff;padding:5px 10px;font-weight:bold;text-align:center;}
+.entity-pk{background:#fff3cd;padding:3px 10px;border-bottom:1px solid #ddd;}
+.entity-attr{padding:3px 10px;border-bottom:1px solid #eee;}
+.toc-item{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px dotted #ccc;font-size:11pt;}
+.toc-item.main{font-weight:bold;color:#1a3a6b;font-size:12pt;margin-top:8px;}
+.toc-item.sub{padding-left:20px;font-size:10.5pt;color:#333;}
+.toc-item.subsub{padding-left:40px;font-size:10pt;color:#555;}
+.resume-lang{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:15px 0;}
+.resume-box{border:1px solid #ddd;border-radius:6px;padding:12px;background:#fafafa;}
+.resume-box h3{color:#1a3a6b;margin-bottom:8px;font-size:11pt;}
+.kw{display:inline-block;background:#1a3a6b;color:#fff;padding:2px 10px;border-radius:12px;font-size:9pt;margin:3px;}
+.figure{text-align:center;margin:15px 0;}
+.figure-caption{font-size:9.5pt;color:#555;font-style:italic;margin-top:5px;}
+.sc-steps{text-align:left;width:100%;margin-top:10px;font-size:9.5pt;color:#666;}
+.sc-steps li{margin-bottom:3px;}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 : COUVERTURE -->
+<div class="page" style="padding:15mm 20mm;">
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-school">
+      <strong>IMBT – Institut des Métiers et des Technologies</strong><br>
+      Filière : Technicien Spécialisé en Développement Informatique (TSDI)<br>
+      Niveau : Bac+2 &nbsp;|&nbsp; Session : Juin 2025
+    </div>
+    <div style="text-align:right;font-size:10pt;color:#555;">Année académique<br><strong>2024 – 2025</strong></div>
+  </div>
+  <div class="cover-main">
+    <div class="cover-badge">Rapport de Projet de Fin d'Études</div>
+    <div style="font-size:72pt;margin:10px 0;">🚗</div>
+    <div class="cover-title-box">
+      <h1>CarMaintenance</h1>
+      <div class="subtitle">Application Web de Gestion de la Maintenance Automobile</div>
+    </div>
+    <div class="cover-divider"></div>
+    <div style="font-size:11pt;color:#555;font-style:italic;margin:10px 0;line-height:1.8;">
+      Développement d'une plateforme web complète permettant aux propriétaires de véhicules<br>
+      de gérer leur maintenance, planifier leurs entretiens et suivre leurs dépenses.
+    </div>
+    <div class="cover-info" style="margin-top:20px;">
+      <table><tr><td style="color:#777;width:130px;">Réalisé par :</td><td><strong>Zahaifa Noureddine</strong></td></tr>
+      <tr><td style="color:#777;">Encadrant :</td><td><strong>M. [Nom de l'encadrant]</strong></td></tr>
+      <tr><td style="color:#777;">Etablissement :</td><td><strong>IMBT Rabat</strong></td></tr>
+      <tr><td style="color:#777;">Contexte :</td><td><strong>Projet personnel – développement autonome</strong></td></tr></table>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>Institut des Métiers et des Technologies – IMBT Rabat</span>
+    <span><strong>Juin 2025</strong></span>
+  </div>
+</div>
+</div>
+
+<!-- PAGE 2 : DÉDICACE -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230mm;text-align:center;">
+  <h1 style="font-size:22pt;color:#1a3a6b;letter-spacing:3px;text-transform:uppercase;margin-bottom:30px;border-bottom:2px solid #1a3a6b;padding-bottom:10px;">Dédicace</h1>
+  <div style="max-width:140mm;font-size:13pt;line-height:2.2;color:#333;font-style:italic;">
+    <p style="margin-bottom:20px;">À mes chers parents,<br>pour leur soutien indéfectible, leur patience infinie<br>et les sacrifices consentis pour mon éducation.</p>
+    <p style="margin-bottom:20px;">À mes frères et sœurs,<br>pour leur encouragement constant<br>et leur présence bienveillante à chaque étape.</p>
+    <p style="margin-bottom:20px;">À mes enseignants et formateurs de l'IMBT,<br>pour leur dévouement et la qualité<br>de la formation qu'ils m'ont dispensée.</p>
+    <p style="margin-bottom:20px;">À tous mes camarades de promotion,<br>avec qui j'ai partagé cette belle aventure<br>qu'est la formation en développement informatique.</p>
+    <p style="font-size:14pt;font-weight:bold;color:#1a3a6b;margin-top:25px;">Je dédie ce travail à tous ceux qui ont cru en moi.</p>
+  </div>
+</div>
+<div class="page-footer"><span>Institut des Métiers et des Technologies – Rabat</span><span class="page-num">2</span></div>
+</div>
+
+<!-- PAGE 3 : REMERCIEMENTS -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Remerciements</h1>
+<p>Avant de présenter ce rapport, il m'est agréable de m'acquitter d'un agréable devoir en adressant mes sincères remerciements à toutes les personnes qui ont contribué, de près ou de loin, à la réalisation de ce projet de fin d'études.</p>
+<p>Je tiens tout d'abord à exprimer ma profonde gratitude à <strong>l'Institut des Métiers et des Technologies (IMBT) de Rabat</strong> pour la qualité de la formation dispensée tout au long de ces deux années. Les connaissances théoriques et pratiques acquises ont constitué le socle indispensable à la réalisation de ce projet.</p>
+<p>Mes sincères remerciements s'adressent à <strong>M. [Nom de l'encadrant]</strong>, mon encadrant pédagogique, pour ses précieux conseils, sa disponibilité et son accompagnement bienveillant tout au long de ce projet. Sa rigueur et son expertise m'ont été d'une aide inestimable pour structurer ma réflexion et orienter mes choix techniques.</p>
+<p>Je remercie l'ensemble du <strong>corps enseignant de la filière TSDI</strong> pour les connaissances transmises et la passion du développement informatique qu'ils ont su nous communiquer. Chaque module – de la programmation web à la gestion de bases de données, en passant par l'analyse et la conception des systèmes d'information – a apporté sa pierre à l'édifice de ce projet.</p>
+<p>Ma reconnaissance va également à <strong>mes collègues et camarades de promotion</strong>, pour les échanges enrichissants, le partage d'expériences et l'entraide mutuelle qui ont caractérisé notre parcours commun. Les sessions de travail collaboratif et les discussions techniques ont grandement contribué à l'évolution de ce projet.</p>
+<p>Je tiens aussi à remercier la <strong>communauté open source</strong> et les nombreux développeurs qui partagent leurs connaissances en ligne. Les documentations officielles de PHP, MySQL et Bootstrap, ainsi que les forums de développeurs, ont été des ressources précieuses lors du développement.</p>
+<p>Je remercie enfin ma <strong>famille</strong>, pilier de mon équilibre et source inépuisable de motivation. Leur soutien moral et leur encouragement constant m'ont permis de surmonter les moments de doute et de mener ce projet à terme.</p>
+<div class="success-box" style="margin-top:25px;">
+  <p style="margin:0;font-style:italic;">"Ce rapport est le fruit d'un travail acharné et d'une passion sincère pour le développement web. Qu'il soit le témoignage de mon engagement envers l'excellence et l'innovation technologique."</p>
+</div>
+<div class="page-footer"><span>Institut des Métiers et des Technologies – Rabat</span><span class="page-num">3</span></div>
+</div>
+
+<!-- PAGE 4 : RÉSUMÉ -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Résumé / Abstract</h1>
+<div class="resume-lang">
+<div class="resume-box">
+  <h3>🇫🇷 Résumé</h3>
+  <p style="font-size:10.5pt;line-height:1.7;">Ce projet de fin d'études présente la conception et le développement de <strong>CarMaintenance</strong>, une application web destinée à aider les propriétaires de véhicules à gérer efficacement l'entretien de leur parc automobile.</p>
+  <p style="font-size:10.5pt;line-height:1.7;">L'application permet l'enregistrement de plusieurs véhicules, le suivi des opérations de maintenance (vidange, révision, pneus…), la planification de rappels avec notifications automatiques, et la génération de rapports de dépenses mensuels.</p>
+  <p style="font-size:10.5pt;line-height:1.7;">Le système intègre un espace administrateur complet, une authentification sécurisée par email ou Google OAuth, et une architecture PHP/MySQL avec interface responsive.</p>
+  <p style="font-size:10.5pt;line-height:1.7;">La méthodologie MERISE a guidé la modélisation, aboutissant à <strong>9 tables</strong> et <strong>3 vues SQL</strong>.</p>
+  <div style="margin-top:10px;"><strong style="font-size:9.5pt;color:#1a3a6b;">Mots-clés :</strong><br>
+  <span class="kw">PHP</span><span class="kw">MySQL</span><span class="kw">PDO</span><span class="kw">MERISE</span><span class="kw">LAMP</span><span class="kw">OAuth 2.0</span></div>
+</div>
+<div class="resume-box">
+  <h3>🇬🇧 Abstract</h3>
+  <p style="font-size:10.5pt;line-height:1.7;">This final year project presents the design and development of <strong>CarMaintenance</strong>, a web application to help vehicle owners efficiently manage their car maintenance.</p>
+  <p style="font-size:10.5pt;line-height:1.7;">The application allows registration of multiple vehicles, tracking of maintenance operations (oil changes, services, tyres…), scheduling of reminders with automatic notifications, and generation of monthly expense reports.</p>
+  <p style="font-size:10.5pt;line-height:1.7;">The system includes a full admin dashboard, secure authentication via email or Google OAuth, and a PHP/MySQL architecture with a modern responsive UI.</p>
+  <p style="font-size:10.5pt;line-height:1.7;">The MERISE methodology was used for data modeling, resulting in <strong>9 tables</strong> and <strong>3 SQL views</strong>.</p>
+  <div style="margin-top:10px;"><strong style="font-size:9.5pt;color:#1a3a6b;">Keywords:</strong><br>
+  <span class="kw">PHP</span><span class="kw">MySQL</span><span class="kw">PDO</span><span class="kw">MERISE</span><span class="kw">LAMP</span><span class="kw">OAuth 2.0</span></div>
+</div>
+</div>
+<div class="page-footer"><span>Institut des Métiers et des Technologies – Rabat</span><span class="page-num">4</span></div>
+</div>
+
+<!-- PAGE 5 : INTRODUCTION -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Introduction Générale</h1>
+<h2 class="section">Contexte général</h2>
+<p>Dans un monde où la mobilité est un facteur essentiel de la vie quotidienne, la voiture reste le moyen de transport privilégié par une grande majorité de la population. Au Maroc comme partout dans le monde, le parc automobile ne cesse de croître, et avec lui, les défis liés à l'entretien préventif et curatif des véhicules.</p>
+<p>Pourtant, malgré l'importance cruciale d'un entretien régulier pour la sécurité routière et la longévité des véhicules, de nombreux propriétaires négligent ou oublient les opérations de maintenance. Les carnets d'entretien papier sont perdus, les dates de révision ne sont pas mémorisées, et les dépenses ne font l'objet d'aucun suivi systématique. Ce constat constitue le point de départ de notre projet.</p>
+<h2 class="section">Problématique</h2>
+<div class="warn-box">
+  <p style="margin:0;"><strong>Problème central :</strong> Comment aider les propriétaires de véhicules à gérer efficacement l'entretien de leur(s) voiture(s), à recevoir des rappels automatiques et à suivre leurs dépenses, le tout dans une solution numérique simple, accessible et gratuite ?</p>
+</div>
+<h2 class="section">Objectifs du projet</h2>
+<p>L'objectif de ce PFE est de concevoir et développer <strong>CarMaintenance</strong>, une application web complète permettant de gérer un ou plusieurs véhicules, d'enregistrer les opérations de maintenance, de planifier des rappels avec notifications automatiques, de générer des rapports de dépenses, et de disposer d'un espace administrateur complet.</p>
+<h2 class="section">Structure du rapport</h2>
+<p>Ce rapport s'articule autour de <strong>trois grandes parties</strong> :</p>
+<ul>
+  <li><strong>Partie I :</strong> Cadre général — contexte, problématique, cahier des charges et planification ;</li>
+  <li><strong>Partie II :</strong> Analyse et conception — MERISE (MCD, MLD, MCT), architecture, outils et technologies ;</li>
+  <li><strong>Partie III :</strong> Réalisation — présentation des interfaces, sécurité, hébergement et tests.</li>
+</ul>
+<p>Ce projet constitue l'aboutissement de deux années de formation TSDI à l'IMBT de Rabat et reflète les compétences acquises, de la conception à la réalisation d'une application web professionnelle.</p>
+<div class="page-footer"><span>Institut des Métiers et des Technologies – Rabat</span><span class="page-num">5</span></div>
+</div>
+
+<!-- PAGE 6 : SOMMAIRE -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Table des Matières</h1>
+<div class="toc-item" style="font-size:10pt;color:#888;border:none;margin-bottom:8px;"><span>Section</span><span>Page</span></div>
+<div class="toc-item"><span>Dédicace</span><span>2</span></div>
+<div class="toc-item"><span>Remerciements</span><span>3</span></div>
+<div class="toc-item"><span>Résumé / Abstract</span><span>4</span></div>
+<div class="toc-item"><span>Introduction Générale</span><span>5</span></div>
+<div class="toc-item"><span>Table des Matières</span><span>6</span></div>
+<div class="toc-item"><span>Glossaire</span><span>7–8</span></div>
+<div class="toc-item main"><span>PARTIE I – Cadre Général du Projet</span><span>9–13</span></div>
+<div class="toc-item sub"><span>I.1 – Contexte et problématique</span><span>10</span></div>
+<div class="toc-item sub"><span>I.2 – Cahier des charges</span><span>11</span></div>
+<div class="toc-item sub"><span>I.3 – Objectifs et périmètre fonctionnel</span><span>12</span></div>
+<div class="toc-item sub"><span>I.4 – Planification du projet</span><span>13</span></div>
+<div class="toc-item main"><span>PARTIE II – Analyse et Conception</span><span>14–29</span></div>
+<div class="toc-item sub"><span>II.1 – Présentation du système</span><span>15</span></div>
+<div class="toc-item sub"><span>II.2 – Architecture fonctionnelle</span><span>16</span></div>
+<div class="toc-item sub"><span>II.3 – Méthodologie MERISE</span><span>17</span></div>
+<div class="toc-item sub"><span>II.4 – Modèle Conceptuel de Données (MCD)</span><span>18–19</span></div>
+<div class="toc-item sub"><span>II.5 – Dictionnaire de données</span><span>20–21</span></div>
+<div class="toc-item sub"><span>II.6 – Modèle Logique de Données (MLD)</span><span>22</span></div>
+<div class="toc-item sub"><span>II.7 – Modèle Conceptuel de Traitement (MCT)</span><span>23</span></div>
+<div class="toc-item sub"><span>II.8 – Diagramme de Gantt</span><span>24–25</span></div>
+<div class="toc-item sub"><span>II.9 – Environnement de développement</span><span>26</span></div>
+<div class="toc-item sub"><span>II.10 – Outils utilisés</span><span>27</span></div>
+<div class="toc-item sub"><span>II.11 – Langages et frameworks (1/2)</span><span>28</span></div>
+<div class="toc-item sub"><span>II.12 – Langages et frameworks (2/2)</span><span>29</span></div>
+<div class="toc-item main"><span>PARTIE III – Réalisation</span><span>30–46</span></div>
+<div class="toc-item sub"><span>III.1 – Page d'authentification</span><span>31</span></div>
+<div class="toc-item sub"><span>III.2 – Tableau de bord utilisateur</span><span>32</span></div>
+<div class="toc-item sub"><span>III.3 – Gestion des véhicules</span><span>33</span></div>
+<div class="toc-item sub"><span>III.4 – Ajout / Modification de véhicule</span><span>34</span></div>
+<div class="toc-item sub"><span>III.5 – Enregistrement d'opérations</span><span>35</span></div>
+<div class="toc-item sub"><span>III.6 – Historique des opérations</span><span>36</span></div>
+<div class="toc-item sub"><span>III.7 – Rappels d'entretien</span><span>37</span></div>
+<div class="toc-item sub"><span>III.8 – Rapports et statistiques</span><span>38</span></div>
+<div class="toc-item sub"><span>III.9 – Profil utilisateur</span><span>39</span></div>
+<div class="toc-item sub"><span>III.10 – Notifications</span><span>40</span></div>
+<div class="toc-item sub"><span>III.11 – Interface administrateur – Tableau de bord</span><span>41</span></div>
+<div class="toc-item sub"><span>III.12 – Interface administrateur – Gestion utilisateurs</span><span>42</span></div>
+<div class="toc-item sub"><span>III.13 – Sécurité de l'application</span><span>43</span></div>
+<div class="toc-item sub"><span>III.14 – Hébergement et déploiement</span><span>44</span></div>
+<div class="toc-item sub"><span>III.15 – Tests et validation (1/2)</span><span>45</span></div>
+<div class="toc-item sub"><span>III.16 – Tests et validation (2/2)</span><span>46</span></div>
+<div class="toc-item main"><span>Conclusion Générale</span><span>47</span></div>
+<div class="toc-item main"><span>Perspectives d'Évolution</span><span>48</span></div>
+<div class="toc-item main"><span>Table des Figures</span><span>49</span></div>
+<div class="toc-item main"><span>Webographie</span><span>50</span></div>
+<div class="page-footer"><span>Institut des Métiers et des Technologies – Rabat</span><span class="page-num">6</span></div>
+</div>
+
+<!-- PAGE 7 : GLOSSAIRE 1 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Glossaire (1/2)</h1>
+<table><thead><tr><th style="width:130px;">Terme</th><th>Définition</th></tr></thead><tbody>
+<tr><td><strong>AJAX</strong></td><td>Asynchronous JavaScript And XML – technique permettant de mettre à jour des parties d'une page sans rechargement complet.</td></tr>
+<tr><td><strong>Apache</strong></td><td>Serveur HTTP open source, composant fondamental de la stack LAMP, traitant les requêtes web.</td></tr>
+<tr><td><strong>API</strong></td><td>Application Programming Interface – interface permettant la communication entre applications via des protocoles standardisés.</td></tr>
+<tr><td><strong>bcrypt</strong></td><td>Algorithme de hachage adaptatif utilisé pour sécuriser le stockage des mots de passe. Implémenté via <code>password_hash()</code> en PHP.</td></tr>
+<tr><td><strong>Bootstrap</strong></td><td>Framework CSS open source facilitant la création d'interfaces web responsive et modernes.</td></tr>
+<tr><td><strong>CRUD</strong></td><td>Create, Read, Update, Delete – les quatre opérations fondamentales de gestion des données.</td></tr>
+<tr><td><strong>CSS3</strong></td><td>Cascading Style Sheets v3 – langage de mise en forme des pages web.</td></tr>
+<tr><td><strong>DOM</strong></td><td>Document Object Model – représentation arborescente d'un document HTML/XML manipulable par JavaScript.</td></tr>
+<tr><td><strong>HTML5</strong></td><td>HyperText Markup Language v5 – langage de balisage standard pour les pages web.</td></tr>
+<tr><td><strong>HTTP/HTTPS</strong></td><td>Protocoles de communication client-serveur. HTTPS est la version sécurisée utilisant SSL/TLS.</td></tr>
+<tr><td><strong>jQuery</strong></td><td>Bibliothèque JavaScript simplifiant la manipulation du DOM, les AJAX et la gestion des événements.</td></tr>
+<tr><td><strong>JSON</strong></td><td>JavaScript Object Notation – format léger d'échange de données utilisé pour les communications AJAX.</td></tr>
+<tr><td><strong>LAMP</strong></td><td>Linux, Apache, MySQL, PHP – stack technologique open source pour les applications web.</td></tr>
+<tr><td><strong>MCD</strong></td><td>Modèle Conceptuel de Données – représentation entité-association des données, indépendante de l'implémentation.</td></tr>
+<tr><td><strong>MCT</strong></td><td>Modèle Conceptuel de Traitements – représentation des processus métier sous forme de flux d'événements.</td></tr>
+<tr><td><strong>MERISE</strong></td><td>Méthode d'Étude et de Réalisation Informatique par les Sous-Ensembles – méthodologie française d'analyse et conception SI.</td></tr>
+<tr><td><strong>MLD</strong></td><td>Modèle Logique de Données – traduction du MCD en tables relationnelles avec clés primaires et étrangères.</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Institut des Métiers et des Technologies – Rabat</span><span class="page-num">7</span></div>
+</div>
+
+<!-- PAGE 8 : GLOSSAIRE 2 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Glossaire (2/2)</h1>
+<table><thead><tr><th style="width:130px;">Terme</th><th>Définition</th></tr></thead><tbody>
+<tr><td><strong>MySQL</strong></td><td>Système de Gestion de Base de Données relationnelle open source, utilisé pour stocker toutes les données de l'application.</td></tr>
+<tr><td><strong>OAuth 2.0</strong></td><td>Protocole d'autorisation permettant la connexion via un compte tiers (Google) sans partager son mot de passe.</td></tr>
+<tr><td><strong>PDO</strong></td><td>PHP Data Objects – extension PHP d'accès aux BDD avec requêtes préparées, prévenant les injections SQL.</td></tr>
+<tr><td><strong>PHP</strong></td><td>Hypertext Preprocessor – langage de script serveur, principal langage de développement de CarMaintenance.</td></tr>
+<tr><td><strong>phpMyAdmin</strong></td><td>Interface web d'administration MySQL pour la gestion visuelle des bases de données.</td></tr>
+<tr><td><strong>Rappel</strong></td><td>Dans CarMaintenance, alerte programmée notifiant l'utilisateur d'une opération de maintenance à venir.</td></tr>
+<tr><td><strong>Responsive</strong></td><td>Design adaptatif s'ajustant automatiquement à la taille de l'écran (mobile, tablette, desktop).</td></tr>
+<tr><td><strong>Session PHP</strong></td><td>Mécanisme stockant des informations utilisateur côté serveur entre différentes requêtes HTTP.</td></tr>
+<tr><td><strong>SPA</strong></td><td>Single Page Application – architecture où les vues sont chargées dynamiquement sans rechargement de page.</td></tr>
+<tr><td><strong>SQL</strong></td><td>Structured Query Language – langage standardisé d'interrogation et manipulation des bases de données relationnelles.</td></tr>
+<tr><td><strong>SSL/TLS</strong></td><td>Protocoles cryptographiques assurant la sécurité des communications sur Internet (HTTPS).</td></tr>
+<tr><td><strong>TSDI</strong></td><td>Technicien Spécialisé en Développement Informatique – diplôme de niveau Bac+2 au Maroc.</td></tr>
+<tr><td><strong>UX/UI</strong></td><td>User Experience / User Interface – disciplines du design axées sur l'expérience et l'interface utilisateur.</td></tr>
+<tr><td><strong>Vue SQL</strong></td><td>Requête SQL sauvegardée comme table virtuelle, simplifiant des requêtes complexes réutilisées fréquemment.</td></tr>
+<tr><td><strong>XAMPP</strong></td><td>Package groupant Apache, MySQL, PHP et Perl, utilisé comme environnement de développement local sous Windows.</td></tr>
+<tr><td><strong>XSS</strong></td><td>Cross-Site Scripting – vulnérabilité web permettant l'injection de scripts malveillants dans les pages. Prévenu par htmlspecialchars() en PHP.</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Institut des Métiers et des Technologies – Rabat</span><span class="page-num">8</span></div>
+</div>
+
+<!-- PAGE 9 : BANNIÈRE PARTIE 1 -->
+<div class="page" style="padding:0;overflow:hidden;">
+<div class="partie-banner banner-p1">
+  <h1>PARTIE I</h1>
+  <h2>Cadre Général du Projet</h2>
+  <p>Contexte &nbsp;·&nbsp; Problématique &nbsp;·&nbsp; Cahier des charges &nbsp;·&nbsp; Planification</p>
+  <div class="part-num">I</div>
+</div>
+</div>
+
+<!-- PAGE 10 : CONTEXTE ET PROBLÉMATIQUE -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie I</span><span>Cadre Général du Projet</span></div>
+<h1 class="chapter">I.1 – Contexte et Problématique</h1>
+<h2 class="section">1.1 Contexte socio-économique</h2>
+<p>Le secteur automobile connaît une croissance soutenue au Maroc. Le parc automobile marocain dépasse aujourd'hui <strong>5 millions de véhicules</strong>, avec un taux de croissance annuel d'environ 6 %. Cette évolution s'accompagne d'une prise de conscience accrue de l'importance de l'entretien préventif pour la sécurité routière et la durabilité des véhicules.</p>
+<p>Cependant, la gestion de la maintenance reste un défi pour de nombreux particuliers. Les carnets d'entretien papier sont facilement égarés, les dates de révision sont oubliées, et les dépenses ne font l'objet d'aucun suivi structuré.</p>
+<h2 class="section">1.2 Analyse de l'existant</h2>
+<table><thead><tr><th>Solution existante</th><th>Forces</th><th>Faiblesses</th></tr></thead><tbody>
+<tr><td>Carnet papier</td><td>Simple, sans technologie</td><td>Perdu facilement, pas de rappels</td></tr>
+<tr><td>Applications mobiles</td><td>Accessibles</td><td>Fonctionnalités limitées, pas de version web</td></tr>
+<tr><td>Logiciels pros pour garages</td><td>Complets</td><td>Coûteux, complexes, pas adaptés aux particuliers</td></tr>
+<tr><td>Feuilles Excel</td><td>Flexibles</td><td>Pas de rappels automatiques, difficiles à maintenir</td></tr>
+</tbody></table>
+<h2 class="section">1.3 Problématique identifiée</h2>
+<div class="warn-box"><p style="margin:0;"><strong>Problématique :</strong> Il n'existe pas de solution web simple, gratuite et complète permettant à un particulier de gérer l'historique de maintenance de son ou ses véhicules, de recevoir des rappels automatiques et de visualiser ses dépenses de manière synthétique.</p></div>
+<h2 class="section">1.4 Solution proposée : CarMaintenance</h2>
+<p>Face à ce constat, nous proposons <strong>CarMaintenance</strong> : une application web accessible depuis n'importe quel navigateur, sans installation, offrant une interface intuitive adaptée aux particuliers. Les points différenciants sont :</p>
+<ul>
+  <li>Rappels automatiques avec système de notifications intégré ;</li>
+  <li>Tableau de bord avec graphiques de dépenses mensuelles ;</li>
+  <li>Gestion multi-véhicules sous un seul compte ;</li>
+  <li>Authentification sécurisée avec option Google OAuth 2.0 ;</li>
+  <li>Back-office administrateur complet avec journaux d'activité ;</li>
+  <li>Architecture sécurisée basée sur PDO et protection XSS.</li>
+</ul>
+<div class="page-footer"><span>Partie I – Cadre Général du Projet</span><span class="page-num">10</span></div>
+</div>
+
+<!-- PAGE 11 : CAHIER DES CHARGES -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie I</span><span>Cadre Général du Projet</span></div>
+<h1 class="chapter">I.2 – Cahier des Charges</h1>
+<h2 class="section">2.1 Acteurs du système</h2>
+<table><thead><tr><th>Acteur</th><th>Rôle</th><th>Droits principaux</th></tr></thead><tbody>
+<tr><td><strong>Visiteur</strong></td><td>Non connecté</td><td>Page d'authentification uniquement</td></tr>
+<tr><td><strong>Utilisateur</strong></td><td>Propriétaire de véhicule(s)</td><td>Gérer ses véhicules, opérations, rappels, profil</td></tr>
+<tr><td><strong>Administrateur</strong></td><td>Gestionnaire de la plateforme</td><td>Accès à toutes les données, logs, paramètres</td></tr>
+</tbody></table>
+<h2 class="section">2.2 Exigences fonctionnelles</h2>
+<h3 class="subsection">Module Authentification</h3>
+<ul>
+  <li>Inscription avec nom, email, mot de passe (haché bcrypt) ;</li>
+  <li>Connexion email/mot de passe avec vérification du statut du compte ;</li>
+  <li>Connexion via Google OAuth 2.0 ;</li>
+  <li>Déconnexion sécurisée avec destruction de session.</li>
+</ul>
+<h3 class="subsection">Module Véhicules</h3>
+<ul>
+  <li>Ajout d'un véhicule (marque, modèle, année, immatriculation, kilométrage, carburant, photo) ;</li>
+  <li>Modification et suppression d'un véhicule ;</li>
+  <li>Affichage de la liste des véhicules de l'utilisateur.</li>
+</ul>
+<h3 class="subsection">Module Opérations</h3>
+<ul>
+  <li>Enregistrement : type, date, kilométrage, coût, prestataire, notes ;</li>
+  <li>Types : vidange, révision, pneus, freins, batterie, carburant… ;</li>
+  <li>Historique complet avec filtres par véhicule et par type.</li>
+</ul>
+<h3 class="subsection">Module Rappels &amp; Notifications</h3>
+<ul>
+  <li>Création de rappels par date ou kilométrage ;</li>
+  <li>Notifications automatiques à l'approche de l'échéance ;</li>
+  <li>Marquage d'un rappel comme effectué.</li>
+</ul>
+<h3 class="subsection">Module Rapports</h3>
+<ul>
+  <li>Graphiques de dépenses mensuelles par véhicule ;</li>
+  <li>Répartition des coûts par type d'opération ;</li>
+  <li>Statistiques générales.</li>
+</ul>
+<h2 class="section">2.3 Exigences non fonctionnelles</h2>
+<table><thead><tr><th>Critère</th><th>Exigence</th></tr></thead><tbody>
+<tr><td>Performance</td><td>Temps de réponse &lt; 2 secondes pour les pages courantes</td></tr>
+<tr><td>Sécurité</td><td>Protection XSS, injections SQL via PDO, sessions sécurisées</td></tr>
+<tr><td>Compatibilité</td><td>Navigateurs modernes : Chrome, Firefox, Edge, Safari</td></tr>
+<tr><td>Responsive</td><td>Compatible mobile, tablette et desktop</td></tr>
+<tr><td>Maintenabilité</td><td>Code structuré, séparation logique/présentation</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Partie I – Cadre Général du Projet</span><span class="page-num">11</span></div>
+</div>
+
+<!-- PAGE 12 : OBJECTIFS -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie I</span><span>Cadre Général du Projet</span></div>
+<h1 class="chapter">I.3 – Objectifs et Périmètre Fonctionnel</h1>
+<h2 class="section">3.1 Objectifs du projet</h2>
+<table><thead><tr><th>Niveau</th><th>Objectif</th><th>Indicateur de réussite</th></tr></thead><tbody>
+<tr><td><strong>Technique</strong></td><td>Application sécurisée et performante</td><td>0 faille SQL/XSS, temps de réponse &lt; 2s</td></tr>
+<tr><td><strong>Fonctionnel</strong></td><td>Couvrir tous les besoins du cahier des charges</td><td>Tous les modules opérationnels</td></tr>
+<tr><td><strong>Académique</strong></td><td>Démontrer la maîtrise des compétences TSDI</td><td>Rapport complet, code propre</td></tr>
+</tbody></table>
+<h2 class="section">3.2 Périmètre fonctionnel</h2>
+<div style="border:2px solid #1a3a6b;border-radius:8px;padding:15px;margin:15px 0;background:#f8faff;">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;">
+    <div style="background:#1a3a6b;color:#fff;padding:10px;border-radius:6px;"><strong>👤 Utilisateurs</strong><br><small>Inscription · Connexion<br>Profil · Google OAuth</small></div>
+    <div style="background:#2d6a9f;color:#fff;padding:10px;border-radius:6px;"><strong>🚗 Véhicules</strong><br><small>CRUD · Photo<br>Multi-véhicules</small></div>
+    <div style="background:#1a6b3a;color:#fff;padding:10px;border-radius:6px;"><strong>🔧 Opérations</strong><br><small>Maintenance · Types<br>Historique · Coûts</small></div>
+    <div style="background:#7b1fa2;color:#fff;padding:10px;border-radius:6px;"><strong>🔔 Rappels</strong><br><small>Planification<br>Notifications auto</small></div>
+    <div style="background:#c0392b;color:#fff;padding:10px;border-radius:6px;"><strong>📊 Rapports</strong><br><small>Graphiques<br>Statistiques</small></div>
+    <div style="background:#b7950b;color:#fff;padding:10px;border-radius:6px;"><strong>🛡️ Administration</strong><br><small>Gestion users<br>Logs · Monitoring</small></div>
+  </div>
+</div>
+<h2 class="section">3.3 Contraintes</h2>
+<ul>
+  <li><strong>Délai :</strong> 2 mois de développement intensif (avril–mai 2025) ;</li>
+  <li><strong>Budget :</strong> Projet open source, sans coût de licence ;</li>
+  <li><strong>Ressources :</strong> Développement individuel en autonomie ;</li>
+  <li><strong>Technologies :</strong> Stack LAMP imposée par la formation ;</li>
+  <li><strong>Sécurité :</strong> Respect des bonnes pratiques OWASP.</li>
+</ul>
+<h2 class="section">3.4 Résultats attendus</h2>
+<div class="success-box"><ul style="margin:0;padding-left:18px;">
+  <li>Application web complète et fonctionnelle ;</li>
+  <li>Code source propre et maintenable ;</li>
+  <li>Base de données relationnelle normalisée ;</li>
+  <li>Rapport de projet détaillé conforme aux exigences académiques ;</li>
+  <li>Démonstration réussie lors de la soutenance.</li>
+</ul></div>
+<div class="page-footer"><span>Partie I – Cadre Général du Projet</span><span class="page-num">12</span></div>
+</div>
+
+<!-- PAGE 13 : PLANIFICATION -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie I</span><span>Cadre Général du Projet</span></div>
+<h1 class="chapter">I.4 – Planification du Projet</h1>
+<h2 class="section">4.1 Approche de développement</h2>
+<p>Le projet a été conduit selon une approche <strong>itérative et incrémentale</strong> inspirée des méthodes agiles. Le développement a été découpé en sprints d'une semaine, permettant de livrer régulièrement des fonctionnalités opérationnelles.</p>
+<h2 class="section">4.2 Phases et livrables</h2>
+<table><thead><tr><th>#</th><th>Phase</th><th>Durée</th><th>Livrables</th></tr></thead><tbody>
+<tr><td>1</td><td>Analyse et spécifications</td><td>1 semaine</td><td>Cahier des charges, MCD, MCT</td></tr>
+<tr><td>2</td><td>Conception et modélisation</td><td>1 semaine</td><td>MLD, schéma BDD, architecture</td></tr>
+<tr><td>3</td><td>Mise en place environnement</td><td>2 jours</td><td>XAMPP, BDD, structure fichiers</td></tr>
+<tr><td>4</td><td>Module Authentification</td><td>4 jours</td><td>Login, inscription, sessions, OAuth</td></tr>
+<tr><td>5</td><td>Module Véhicules</td><td>4 jours</td><td>CRUD véhicules, upload photos</td></tr>
+<tr><td>6</td><td>Module Opérations</td><td>5 jours</td><td>Enregistrement, historique, filtres</td></tr>
+<tr><td>7</td><td>Module Rappels + Notifications</td><td>3 jours</td><td>Rappels, alertes automatiques</td></tr>
+<tr><td>8</td><td>Module Rapports</td><td>3 jours</td><td>Graphiques Chart.js, statistiques</td></tr>
+<tr><td>9</td><td>Interface administrateur</td><td>4 jours</td><td>Panel admin, logs, gestion users</td></tr>
+<tr><td>10</td><td>Sécurité et tests</td><td>4 jours</td><td>Tests fonctionnels, corrections</td></tr>
+<tr><td>11</td><td>Rédaction du rapport</td><td>1 semaine</td><td>Rapport PFE complet</td></tr>
+</tbody></table>
+<h2 class="section">4.3 Diagramme de Gantt</h2>
+<table class="gantt-table"><thead>
+<tr><th style="width:140px;">Phase</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th>S7</th><th>S8</th></tr>
+</thead><tbody>
+<tr><td>Analyse &amp; Conception</td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Env. + Auth</td><td></td><td></td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Véhicules + Opérations</td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td></tr>
+<tr><td>Rappels + Rapports</td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td></td><td></td></tr>
+<tr><td>Admin + Sécurité + Tests</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td></td></tr>
+<tr><td>Rapport PFE</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td></tr>
+</tbody></table>
+<div class="info-box"><p style="margin:0;"><strong>Durée totale :</strong> 8 semaines (avril–mai 2025) avec soutenance en juin 2025.</p></div>
+<div class="page-footer"><span>Partie I – Cadre Général du Projet</span><span class="page-num">13</span></div>
+</div>
+
+<!-- PAGE 14 : BANNIÈRE PARTIE 2 -->
+<div class="page" style="padding:0;overflow:hidden;">
+<div class="partie-banner banner-p2">
+  <h1>PARTIE II</h1>
+  <h2>Analyse et Conception</h2>
+  <p>MERISE &nbsp;·&nbsp; MCD &nbsp;·&nbsp; MLD &nbsp;·&nbsp; MCT &nbsp;·&nbsp; Architecture &nbsp;·&nbsp; Outils &nbsp;·&nbsp; Langages</p>
+  <div class="part-num">II</div>
+</div>
+</div>
+
+<!-- PAGE 15 : PRÉSENTATION DU SYSTÈME -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.1 – Présentation du Système</h1>
+<h2 class="section">1.1 Vue d'ensemble de l'application</h2>
+<p><strong>CarMaintenance</strong> est une application web développée selon le modèle client-serveur à 3 tiers. Le client (navigateur) envoie des requêtes HTTP au serveur Apache, qui exécute les scripts PHP. Ces scripts interagissent avec MySQL via PDO pour retourner des réponses HTML ou JSON.</p>
+<h2 class="section">1.2 Modules fonctionnels</h2>
+<table><thead><tr><th>Module</th><th>Fonctionnalités clés</th><th>Technologie</th></tr></thead><tbody>
+<tr><td><strong>Authentification</strong></td><td>Login, inscription, Google OAuth, sessions</td><td>PHP, bcrypt, OAuth 2.0</td></tr>
+<tr><td><strong>Véhicules</strong></td><td>CRUD, upload de photo, kilométrage</td><td>PHP, MySQL, GD Library</td></tr>
+<tr><td><strong>Opérations</strong></td><td>Enregistrement, historique, filtrage</td><td>PHP, MySQL, AJAX</td></tr>
+<tr><td><strong>Rappels</strong></td><td>Planification, notifications temps réel</td><td>PHP, MySQL, JavaScript</td></tr>
+<tr><td><strong>Rapports</strong></td><td>Graphiques mensuels, statistiques</td><td>Chart.js, PHP, Vues SQL</td></tr>
+<tr><td><strong>Administration</strong></td><td>Dashboard, gestion users, logs</td><td>PHP, MySQL, Bootstrap</td></tr>
+</tbody></table>
+<h2 class="section">1.3 Base de données – inventaire</h2>
+<table><thead><tr><th>Élément</th><th>Nom</th><th>Rôle</th></tr></thead><tbody>
+<tr><td>Table</td><td><strong>users</strong></td><td>Comptes utilisateurs, rôles, Google ID</td></tr>
+<tr><td>Table</td><td><strong>vehicles</strong></td><td>Véhicules enregistrés</td></tr>
+<tr><td>Table</td><td><strong>operations</strong></td><td>Opérations de maintenance</td></tr>
+<tr><td>Table</td><td><strong>types_operations</strong></td><td>Référentiel des types d'opérations</td></tr>
+<tr><td>Table</td><td><strong>rappels</strong></td><td>Rappels d'entretien planifiés</td></tr>
+<tr><td>Table</td><td><strong>subscriptions</strong></td><td>Abonnements utilisateurs</td></tr>
+<tr><td>Table</td><td><strong>notifications</strong></td><td>Notifications système</td></tr>
+<tr><td>Table</td><td><strong>logs_activite</strong></td><td>Journal d'audit administrateur</td></tr>
+<tr><td>Table</td><td><strong>admin_settings</strong></td><td>Paramètres de configuration</td></tr>
+<tr><td style="color:#1a6b3a;">Vue</td><td style="color:#1a6b3a;"><em>vue_depenses_mensuelles</em></td><td>Agrégation dépenses par mois/véhicule</td></tr>
+<tr><td style="color:#1a6b3a;">Vue</td><td style="color:#1a6b3a;"><em>vue_rappels_actifs</em></td><td>Rappels non effectués avec véhicule</td></tr>
+<tr><td style="color:#1a6b3a;">Vue</td><td style="color:#1a6b3a;"><em>vue_stats_vehicules</em></td><td>Statistiques globales par véhicule</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">15</span></div>
+</div>
+
+<!-- PAGE 16 : ARCHITECTURE -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.2 – Architecture Fonctionnelle</h1>
+<h2 class="section">2.1 Architecture 3-tiers</h2>
+<div style="border:2px solid #1a3a6b;border-radius:8px;padding:15px;margin:15px 0;background:#f8faff;">
+  <div style="display:flex;justify-content:space-around;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div style="text-align:center;min-width:120px;">
+      <div style="background:#2d6a9f;color:#fff;padding:12px;border-radius:8px;">
+        <div style="font-size:24pt;">🖥️</div>
+        <strong>Couche Présentation</strong><br><small>Navigateur Web<br>HTML5 · CSS3 · JS<br>Bootstrap · jQuery<br>Chart.js</small>
+      </div>
+    </div>
+    <div style="font-size:22pt;color:#1a3a6b;">⇄</div>
+    <div style="text-align:center;min-width:120px;">
+      <div style="background:#1a3a6b;color:#fff;padding:12px;border-radius:8px;">
+        <div style="font-size:24pt;">⚙️</div>
+        <strong>Couche Métier</strong><br><small>Apache + PHP 8.x<br>Sessions · PDO<br>actions/*.php</small>
+      </div>
+    </div>
+    <div style="font-size:22pt;color:#1a3a6b;">⇄</div>
+    <div style="text-align:center;min-width:120px;">
+      <div style="background:#1a6b3a;color:#fff;padding:12px;border-radius:8px;">
+        <div style="font-size:24pt;">🗄️</div>
+        <strong>Couche Données</strong><br><small>MySQL 8.x<br>9 Tables · 3 Vues<br>PDO préparé</small>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 class="section">2.2 Structure des fichiers principaux</h2>
+<table><thead><tr><th>Fichier / Dossier</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>config.php</code></td><td>Configuration BDD (PDO), démarrage session</td></tr>
+<tr><td><code>auth.php</code></td><td>Page d'authentification : login / inscription / OAuth</td></tr>
+<tr><td><code>index.php</code></td><td>SPA principale : toutes les vues utilisateur</td></tr>
+<tr><td><code>admin.php</code></td><td>Interface d'administration complète</td></tr>
+<tr><td><code>logout.php</code></td><td>Déconnexion et destruction de session</td></tr>
+<tr><td><code>edit_vehicle.php</code></td><td>Page dédiée à la modification d'un véhicule</td></tr>
+<tr><td><code>actions/add_vehicle.php</code></td><td>Traitement POST : ajout d'un véhicule</td></tr>
+<tr><td><code>actions/add_operation.php</code></td><td>Traitement POST : enregistrement d'opération</td></tr>
+<tr><td><code>actions/notifications.php</code></td><td>API AJAX : récupération/lecture des notifications</td></tr>
+<tr><td><code>actions/rappels.php</code></td><td>Gestion CRUD des rappels</td></tr>
+<tr><td><code>actions/reports.php</code></td><td>Données JSON pour les graphiques Chart.js</td></tr>
+<tr><td><code>actions/auth_google.php</code></td><td>Initiation du flux OAuth Google</td></tr>
+<tr><td><code>actions/auth_google_callback.php</code></td><td>Callback OAuth : création/connexion compte</td></tr>
+<tr><td><code>uploads/vehicles/</code></td><td>Photos des véhicules uploadées par les utilisateurs</td></tr>
+<tr><td><code>assets/logo.png</code></td><td>Logo de l'application</td></tr>
+</tbody></table>
+<h2 class="section">2.3 Flux de navigation</h2>
+<p>Un visiteur arrive sur <code>auth.php</code>. Après authentification, il est redirigé vers <code>index.php</code> (utilisateur) ou <code>admin.php</code> (administrateur). Toutes les actions CRUD passent par <code>actions/</code> via POST ou AJAX, et retournent JSON ou effectuent une redirection.</p>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">16</span></div>
+</div>
+
+<!-- PAGE 17 : MERISE -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.3 – Méthodologie MERISE</h1>
+<h2 class="section">3.1 Présentation de MERISE</h2>
+<p><strong>MERISE</strong> est une méthodologie française d'analyse et de conception des systèmes d'information, développée dans les années 1970-1980. Elle repose sur la <strong>séparation des données et des traitements</strong> et décompose la conception en niveaux d'abstraction progressifs.</p>
+<table><thead><tr><th>Niveau</th><th>Données</th><th>Traitements</th></tr></thead><tbody>
+<tr><td><strong>Conceptuel</strong></td><td>MCD – entités et associations</td><td>MCT – flux d'événements et opérations</td></tr>
+<tr><td><strong>Logique</strong></td><td>MLD – tables relationnelles</td><td>MOT – organisation des traitements</td></tr>
+<tr><td><strong>Physique</strong></td><td>SQL – CREATE TABLE…</td><td>Code PHP, procédures stockées</td></tr>
+</tbody></table>
+<h2 class="section">3.2 Application à CarMaintenance</h2>
+<p>Nous avons appliqué les trois modèles principaux de MERISE pour structurer notre analyse :</p>
+<ul>
+  <li><strong>MCD :</strong> identification des entités et de leurs associations avec cardinalités ;</li>
+  <li><strong>MLD :</strong> traduction en tables relationnelles avec clés primaires et étrangères ;</li>
+  <li><strong>MCT :</strong> description du processus d'enregistrement d'une opération de maintenance.</li>
+</ul>
+<h2 class="section">3.3 Entités identifiées</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;">
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">UTILISATEUR</span>
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">VEHICULE</span>
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">OPERATION</span>
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">TYPE_OPERATION</span>
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">RAPPEL</span>
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">NOTIFICATION</span>
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">ABONNEMENT</span>
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">LOG_ACTIVITE</span>
+  <span style="background:#1a3a6b;color:#fff;padding:5px 14px;border-radius:15px;">ADMIN_SETTINGS</span>
+</div>
+<h2 class="section">3.4 Associations et cardinalités</h2>
+<table><thead><tr><th>Association</th><th>Entités concernées</th><th>Cardinalités</th></tr></thead><tbody>
+<tr><td>POSSEDE</td><td>UTILISATEUR – VEHICULE</td><td>1,1 ←→ 0,N</td></tr>
+<tr><td>EFFECTUE</td><td>VEHICULE – OPERATION</td><td>1,1 ←→ 0,N</td></tr>
+<tr><td>EST_DE_TYPE</td><td>OPERATION – TYPE_OPERATION</td><td>1,1 ←→ 0,N</td></tr>
+<tr><td>PLANIFIE</td><td>VEHICULE – RAPPEL</td><td>1,1 ←→ 0,N</td></tr>
+<tr><td>RECOIT</td><td>UTILISATEUR – NOTIFICATION</td><td>1,1 ←→ 0,N</td></tr>
+<tr><td>SOUSCRIT</td><td>UTILISATEUR – ABONNEMENT</td><td>1,1 ←→ 0,1</td></tr>
+<tr><td>GENERE</td><td>UTILISATEUR – LOG_ACTIVITE</td><td>1,1 ←→ 0,N</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">17</span></div>
+</div>
+
+<!-- PAGE 18 : MCD 1 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.4 – Modèle Conceptuel de Données (1/2)</h1>
+<div class="entity-grid" style="grid-template-columns:1fr 1fr 1fr;">
+  <div class="entity"><div class="entity-header">UTILISATEUR</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">nom_complet</div><div class="entity-attr">email</div>
+    <div class="entity-attr">mot_de_passe</div><div class="entity-attr">role</div>
+    <div class="entity-attr">statut</div><div class="entity-attr">google_id</div>
+    <div class="entity-attr">photo_url</div><div class="entity-attr">date_inscription</div>
+  </div>
+  <div class="entity"><div class="entity-header">VEHICULE</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">user_id (FK)</div><div class="entity-attr">marque</div>
+    <div class="entity-attr">modele</div><div class="entity-attr">annee</div>
+    <div class="entity-attr">immatriculation</div><div class="entity-attr">kilometrage</div>
+    <div class="entity-attr">carburant</div><div class="entity-attr">photo</div>
+    <div class="entity-attr">date_ajout</div>
+  </div>
+  <div class="entity"><div class="entity-header">OPERATION</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">vehicle_id (FK)</div><div class="entity-attr">type_id (FK)</div>
+    <div class="entity-attr">date_operation</div><div class="entity-attr">kilometrage</div>
+    <div class="entity-attr">cout</div><div class="entity-attr">prestataire</div>
+    <div class="entity-attr">notes</div><div class="entity-attr">created_at</div>
+  </div>
+  <div class="entity"><div class="entity-header">TYPE_OPERATION</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">nom</div><div class="entity-attr">icone</div>
+    <div class="entity-attr">description</div>
+  </div>
+  <div class="entity"><div class="entity-header">RAPPEL</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">vehicle_id (FK)</div><div class="entity-attr">type_operation</div>
+    <div class="entity-attr">date_rappel</div><div class="entity-attr">km_rappel</div>
+    <div class="entity-attr">description</div><div class="entity-attr">statut</div>
+    <div class="entity-attr">created_at</div>
+  </div>
+  <div class="entity"><div class="entity-header">NOTIFICATION</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">user_id (FK)</div><div class="entity-attr">type</div>
+    <div class="entity-attr">titre</div><div class="entity-attr">message</div>
+    <div class="entity-attr">lu</div><div class="entity-attr">created_at</div>
+  </div>
+</div>
+<h2 class="section">Cardinalités explicitées</h2>
+<div style="background:#f8faff;border:1px solid #ccc;border-radius:6px;padding:12px;font-size:10pt;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+  <div>• <strong>UTILISATEUR (1,1) ←→ (0,N) VEHICULE</strong><br>Un utilisateur possède 0 à N véhicules. Un véhicule appartient à 1 seul utilisateur.</div>
+  <div>• <strong>VEHICULE (1,1) ←→ (0,N) OPERATION</strong><br>Un véhicule a 0 à N opérations. Une opération concerne 1 véhicule.</div>
+  <div>• <strong>OPERATION (1,1) ←→ (0,N) TYPE_OPERATION</strong><br>Une opération est d'un seul type. Un type peut qualifier N opérations.</div>
+  <div>• <strong>VEHICULE (1,1) ←→ (0,N) RAPPEL</strong><br>Un véhicule a 0 à N rappels. Un rappel concerne 1 véhicule.</div>
+  <div>• <strong>UTILISATEUR (1,1) ←→ (0,N) NOTIFICATION</strong><br>Un utilisateur reçoit 0 à N notifications.</div>
+  <div>• <strong>UTILISATEUR (1,1) ←→ (0,1) ABONNEMENT</strong><br>Un utilisateur a au plus 1 abonnement actif.</div>
+</div>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">18</span></div>
+</div>
+
+<!-- PAGE 19 : MCD 2 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.4 – Modèle Conceptuel de Données (2/2)</h1>
+<div class="entity-grid" style="grid-template-columns:1fr 1fr;">
+  <div class="entity"><div class="entity-header">ABONNEMENT</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">user_id (FK)</div><div class="entity-attr">plan</div>
+    <div class="entity-attr">statut</div><div class="entity-attr">date_debut</div>
+    <div class="entity-attr">date_fin</div><div class="entity-attr">created_at</div>
+  </div>
+  <div class="entity"><div class="entity-header">LOG_ACTIVITE</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">user_id (FK)</div><div class="entity-attr">action</div>
+    <div class="entity-attr">details</div><div class="entity-attr">ip_address</div>
+    <div class="entity-attr">user_agent</div><div class="entity-attr">created_at</div>
+  </div>
+  <div class="entity"><div class="entity-header">ADMIN_SETTINGS</div>
+    <div class="entity-pk"># id (PK)</div>
+    <div class="entity-attr">setting_key</div>
+    <div class="entity-attr">setting_value</div><div class="entity-attr">updated_at</div>
+  </div>
+</div>
+<h2 class="section">Vues SQL</h2>
+<table><thead><tr><th>Vue</th><th>Requête de base</th><th>Utilisation</th></tr></thead><tbody>
+<tr><td><strong>vue_depenses_mensuelles</strong></td><td>JOIN operations + vehicles<br>GROUP BY YEAR, MONTH</td><td>Graphiques de dépenses du module Rapports</td></tr>
+<tr><td><strong>vue_rappels_actifs</strong></td><td>JOIN rappels + vehicles + users<br>WHERE statut = 'en_attente'</td><td>Notifications de rappels, tableau de bord</td></tr>
+<tr><td><strong>vue_stats_vehicules</strong></td><td>JOIN vehicles + operations<br>COUNT(*), SUM(cout)</td><td>Statistiques générales du dashboard</td></tr>
+</tbody></table>
+<h2 class="section">Types d'opérations pré-définis</h2>
+<div style="display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;">
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">🛢️ Vidange d'huile</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">🔧 Révision générale</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">⚫ Changement pneus</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">🛑 Freinage</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">🔋 Batterie</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">⛽ Carburant</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">❄️ Climatisation</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">🪟 Pare-brise</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">💡 Éclairage</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">📋 Contrôle technique</span>
+  <span style="background:#e8f4fd;border:1px solid #2d6a9f;padding:4px 10px;border-radius:5px;font-size:9.5pt;">🔩 Autre</span>
+</div>
+<div class="info-box"><p style="margin:0;"><strong>Note :</strong> Ces types sont extensibles. La table <code>types_operations</code> peut être enrichie via phpMyAdmin ou une future interface d'administration dédiée.</p></div>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">19</span></div>
+</div>
+
+<!-- PAGE 20 : DICTIONNAIRE DE DONNÉES 1 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.5 – Dictionnaire de Données (1/2)</h1>
+<h2 class="section">Table : users</h2>
+<table style="font-size:9.5pt;"><thead><tr><th>Champ</th><th>Type SQL</th><th>Contrainte</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>id</strong></td><td>INT AUTO_INCREMENT</td><td>PK, NOT NULL</td><td>Identifiant unique de l'utilisateur</td></tr>
+<tr><td>nom_complet</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Nom et prénom</td></tr>
+<tr><td>email</td><td>VARCHAR(150)</td><td>NOT NULL, UNIQUE</td><td>Email (identifiant de connexion)</td></tr>
+<tr><td>mot_de_passe</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Hash bcrypt via password_hash()</td></tr>
+<tr><td>role</td><td>ENUM('user','admin')</td><td>DEFAULT 'user'</td><td>Rôle dans le système</td></tr>
+<tr><td>statut</td><td>ENUM('actif','inactif','suspendu')</td><td>DEFAULT 'actif'</td><td>État du compte</td></tr>
+<tr><td>google_id</td><td>VARCHAR(100)</td><td>NULL</td><td>ID Google pour OAuth 2.0</td></tr>
+<tr><td>photo_url</td><td>VARCHAR(500)</td><td>NULL</td><td>URL photo de profil (Google ou locale)</td></tr>
+<tr><td>date_inscription</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td><td>Date et heure d'inscription</td></tr>
+</tbody></table>
+<h2 class="section">Table : vehicles</h2>
+<table style="font-size:9.5pt;"><thead><tr><th>Champ</th><th>Type SQL</th><th>Contrainte</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>id</strong></td><td>INT AUTO_INCREMENT</td><td>PK, NOT NULL</td><td>Identifiant unique du véhicule</td></tr>
+<tr><td>user_id</td><td>INT</td><td>FK → users.id</td><td>Propriétaire du véhicule</td></tr>
+<tr><td>marque</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>Marque (Toyota, Renault…)</td></tr>
+<tr><td>modele</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>Modèle du véhicule</td></tr>
+<tr><td>annee</td><td>YEAR</td><td>NOT NULL</td><td>Année de fabrication</td></tr>
+<tr><td>immatriculation</td><td>VARCHAR(20)</td><td>NOT NULL</td><td>Plaque d'immatriculation</td></tr>
+<tr><td>kilometrage</td><td>INT</td><td>DEFAULT 0</td><td>Kilométrage actuel</td></tr>
+<tr><td>carburant</td><td>ENUM('essence','diesel','électrique','hybride','gaz')</td><td>NOT NULL</td><td>Type de carburant</td></tr>
+<tr><td>photo</td><td>VARCHAR(255)</td><td>NULL</td><td>Nom du fichier photo uploadé</td></tr>
+<tr><td>date_ajout</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td><td>Date d'enregistrement</td></tr>
+</tbody></table>
+<h2 class="section">Table : types_operations</h2>
+<table style="font-size:9.5pt;"><thead><tr><th>Champ</th><th>Type SQL</th><th>Contrainte</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>id</strong></td><td>INT AUTO_INCREMENT</td><td>PK</td><td>Identifiant du type</td></tr>
+<tr><td>nom</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Libellé (Vidange, Révision…)</td></tr>
+<tr><td>icone</td><td>VARCHAR(10)</td><td>NULL</td><td>Emoji ou code icône</td></tr>
+<tr><td>description</td><td>TEXT</td><td>NULL</td><td>Description détaillée</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">20</span></div>
+</div>
+
+<!-- PAGE 21 : DICTIONNAIRE DE DONNÉES 2 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.5 – Dictionnaire de Données (2/2)</h1>
+<h2 class="section">Table : operations</h2>
+<table style="font-size:9.5pt;"><thead><tr><th>Champ</th><th>Type SQL</th><th>Contrainte</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>id</strong></td><td>INT AUTO_INCREMENT</td><td>PK</td><td>Identifiant unique de l'opération</td></tr>
+<tr><td>vehicle_id</td><td>INT</td><td>FK → vehicles.id</td><td>Véhicule concerné</td></tr>
+<tr><td>type_id</td><td>INT</td><td>FK → types_operations.id</td><td>Type d'opération</td></tr>
+<tr><td>date_operation</td><td>DATE</td><td>NOT NULL</td><td>Date de réalisation</td></tr>
+<tr><td>kilometrage</td><td>INT</td><td>NULL</td><td>Kilométrage au moment de l'opération</td></tr>
+<tr><td>cout</td><td>DECIMAL(10,2)</td><td>DEFAULT 0.00</td><td>Coût en dirhams</td></tr>
+<tr><td>prestataire</td><td>VARCHAR(100)</td><td>NULL</td><td>Garage ou prestataire</td></tr>
+<tr><td>notes</td><td>TEXT</td><td>NULL</td><td>Remarques libres</td></tr>
+<tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td><td>Date d'enregistrement</td></tr>
+</tbody></table>
+<h2 class="section">Table : rappels</h2>
+<table style="font-size:9.5pt;"><thead><tr><th>Champ</th><th>Type SQL</th><th>Contrainte</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>id</strong></td><td>INT AUTO_INCREMENT</td><td>PK</td><td>Identifiant du rappel</td></tr>
+<tr><td>vehicle_id</td><td>INT</td><td>FK → vehicles.id</td><td>Véhicule associé</td></tr>
+<tr><td>type_operation</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Type d'entretien planifié</td></tr>
+<tr><td>date_rappel</td><td>DATE</td><td>NULL</td><td>Date prévue de l'entretien</td></tr>
+<tr><td>km_rappel</td><td>INT</td><td>NULL</td><td>Kilométrage déclencheur</td></tr>
+<tr><td>description</td><td>TEXT</td><td>NULL</td><td>Description du rappel</td></tr>
+<tr><td>statut</td><td>ENUM('en_attente','effectue','annule')</td><td>DEFAULT 'en_attente'</td><td>État du rappel</td></tr>
+<tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td><td>Date de création</td></tr>
+</tbody></table>
+<h2 class="section">Table : notifications</h2>
+<table style="font-size:9.5pt;"><thead><tr><th>Champ</th><th>Type SQL</th><th>Contrainte</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>id</strong></td><td>INT AUTO_INCREMENT</td><td>PK</td><td>Identifiant de la notification</td></tr>
+<tr><td>user_id</td><td>INT</td><td>FK → users.id</td><td>Destinataire</td></tr>
+<tr><td>type</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>Catégorie (rappel, info, alerte…)</td></tr>
+<tr><td>titre</td><td>VARCHAR(200)</td><td>NOT NULL</td><td>Titre court de la notification</td></tr>
+<tr><td>message</td><td>TEXT</td><td>NOT NULL</td><td>Corps du message</td></tr>
+<tr><td>lu</td><td>TINYINT(1)</td><td>DEFAULT 0</td><td>0 = non lu, 1 = lu</td></tr>
+<tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td><td>Horodatage de création</td></tr>
+</tbody></table>
+<h2 class="section">Table : logs_activite</h2>
+<table style="font-size:9.5pt;"><thead><tr><th>Champ</th><th>Type SQL</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>id</strong></td><td>INT AUTO_INCREMENT PK</td><td>Identifiant du log</td></tr>
+<tr><td>user_id</td><td>INT FK → users.id</td><td>Utilisateur ayant effectué l'action</td></tr>
+<tr><td>action</td><td>VARCHAR(100)</td><td>Type d'action (connexion, ajout_vehicule…)</td></tr>
+<tr><td>details</td><td>TEXT</td><td>Détails supplémentaires JSON ou texte</td></tr>
+<tr><td>ip_address</td><td>VARCHAR(45)</td><td>Adresse IP de l'utilisateur</td></tr>
+<tr><td>user_agent</td><td>VARCHAR(255)</td><td>Navigateur / OS</td></tr>
+<tr><td>created_at</td><td>TIMESTAMP DEFAULT NOW()</td><td>Horodatage de l'action</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">21</span></div>
+</div>
+
+<!-- PAGE 22 : MLD -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.6 – Modèle Logique de Données (MLD)</h1>
+<p>Le MLD est obtenu par la traduction du MCD en tables relationnelles. Chaque entité devient une table, chaque association de type (1,N) génère une clé étrangère, et chaque association de type (N,N) génère une table d'association.</p>
+<div style="background:#f8faff;border:2px solid #1a3a6b;border-radius:8px;padding:15px;margin:15px 0;font-family:monospace;font-size:9pt;line-height:1.8;">
+<strong style="color:#1a3a6b;">users</strong> (<u>id</u>, nom_complet, email, mot_de_passe, role, statut, google_id, photo_url, date_inscription)<br><br>
+<strong style="color:#1a3a6b;">vehicles</strong> (<u>id</u>, #user_id, marque, modele, annee, immatriculation, kilometrage, carburant, photo, date_ajout)<br><br>
+<strong style="color:#1a3a6b;">types_operations</strong> (<u>id</u>, nom, icone, description)<br><br>
+<strong style="color:#1a3a6b;">operations</strong> (<u>id</u>, #vehicle_id, #type_id, date_operation, kilometrage, cout, prestataire, notes, created_at)<br><br>
+<strong style="color:#1a3a6b;">rappels</strong> (<u>id</u>, #vehicle_id, type_operation, date_rappel, km_rappel, description, statut, created_at)<br><br>
+<strong style="color:#1a3a6b;">notifications</strong> (<u>id</u>, #user_id, type, titre, message, lu, created_at)<br><br>
+<strong style="color:#1a3a6b;">subscriptions</strong> (<u>id</u>, #user_id, plan, statut, date_debut, date_fin, created_at)<br><br>
+<strong style="color:#1a3a6b;">logs_activite</strong> (<u>id</u>, #user_id, action, details, ip_address, user_agent, created_at)<br><br>
+<strong style="color:#1a3a6b;">admin_settings</strong> (<u>id</u>, setting_key, setting_value, updated_at)
+</div>
+<div style="font-size:9.5pt;color:#555;margin-top:5px;"><u>souligné</u> = clé primaire &nbsp;|&nbsp; # = clé étrangère</div>
+<h2 class="section">Contraintes d'intégrité référentielle</h2>
+<table style="font-size:9.5pt;"><thead><tr><th>Table fille</th><th>Clé étrangère</th><th>Table parente</th><th>ON DELETE</th></tr></thead><tbody>
+<tr><td>vehicles</td><td>user_id</td><td>users(id)</td><td>CASCADE</td></tr>
+<tr><td>operations</td><td>vehicle_id</td><td>vehicles(id)</td><td>CASCADE</td></tr>
+<tr><td>operations</td><td>type_id</td><td>types_operations(id)</td><td>RESTRICT</td></tr>
+<tr><td>rappels</td><td>vehicle_id</td><td>vehicles(id)</td><td>CASCADE</td></tr>
+<tr><td>notifications</td><td>user_id</td><td>users(id)</td><td>CASCADE</td></tr>
+<tr><td>subscriptions</td><td>user_id</td><td>users(id)</td><td>CASCADE</td></tr>
+<tr><td>logs_activite</td><td>user_id</td><td>users(id)</td><td>SET NULL</td></tr>
+</tbody></table>
+<div class="info-box"><p style="margin:0;"><strong>Note :</strong> ON DELETE CASCADE sur vehicles garantit que la suppression d'un véhicule entraîne la suppression automatique de ses opérations et rappels associés, maintenant la cohérence de la base de données.</p></div>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">22</span></div>
+</div>
+
+<!-- PAGE 23 : MCT -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.7 – Modèle Conceptuel de Traitement (MCT)</h1>
+<p>Le MCT décrit le processus d'enregistrement d'une opération de maintenance, depuis la demande de l'utilisateur jusqu'à la confirmation et la mise à jour des données.</p>
+<h2 class="section">MCT – Enregistrement d'une opération de maintenance</h2>
+<div style="border:2px solid #1a3a6b;border-radius:8px;padding:15px;margin:12px 0;background:#f8faff;">
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:10pt;">
+    <div style="background:#e8f4fd;border:1px solid #2d6a9f;border-radius:6px;padding:8px 12px;text-align:center;"><strong>ÉVÉNEMENT DÉCLENCHEUR</strong><br>L'utilisateur clique sur "Ajouter une opération" depuis le tableau de bord</div>
+    <div style="text-align:center;font-size:14pt;color:#1a3a6b;">↓</div>
+    <div style="background:#fff3cd;border:1px solid #f39c12;border-radius:6px;padding:8px 12px;">
+      <strong>OPÉRATION 1 – Sélection du véhicule</strong><br>
+      Condition : utilisateur authentifié avec au moins 1 véhicule<br>
+      Action : affichage de la liste déroulante des véhicules de l'utilisateur
+    </div>
+    <div style="text-align:center;font-size:14pt;color:#1a3a6b;">↓</div>
+    <div style="background:#fff3cd;border:1px solid #f39c12;border-radius:6px;padding:8px 12px;">
+      <strong>OPÉRATION 2 – Saisie du formulaire</strong><br>
+      Champs : type, date, kilométrage, coût, prestataire, notes<br>
+      Validation côté client (JavaScript) : champs obligatoires, format date, coût numérique
+    </div>
+    <div style="text-align:center;font-size:14pt;color:#1a3a6b;">↓</div>
+    <div style="background:#fff3cd;border:1px solid #f39c12;border-radius:6px;padding:8px 12px;">
+      <strong>OPÉRATION 3 – Validation côté serveur (PHP)</strong><br>
+      Vérification de l'appartenance du véhicule à l'utilisateur (sécurité)<br>
+      Nettoyage des données (htmlspecialchars, intval, floatval)
+    </div>
+    <div style="text-align:center;font-size:14pt;color:#1a3a6b;">↓ &nbsp; [SI VALIDE] &nbsp; ↓</div>
+    <div style="background:#d5f5e3;border:1px solid #27ae60;border-radius:6px;padding:8px 12px;">
+      <strong>OPÉRATION 4 – Insertion en base de données</strong><br>
+      Requête préparée PDO : INSERT INTO operations (vehicle_id, type_id, date_operation, kilometrage, cout, prestataire, notes)<br>
+      Mise à jour du kilométrage du véhicule si supérieur à l'actuel
+    </div>
+    <div style="text-align:center;font-size:14pt;color:#1a3a6b;">↓</div>
+    <div style="background:#d5f5e3;border:1px solid #27ae60;border-radius:6px;padding:8px 12px;">
+      <strong>OPÉRATION 5 – Journalisation et notification</strong><br>
+      Insertion dans logs_activite : action='add_operation'<br>
+      Vérification des rappels actifs pour ce véhicule
+    </div>
+    <div style="text-align:center;font-size:14pt;color:#1a3a6b;">↓</div>
+    <div style="background:#e8f4fd;border:1px solid #2d6a9f;border-radius:6px;padding:8px 12px;text-align:center;"><strong>RÉSULTAT</strong><br>Redirection vers l'historique avec message de succès<br>L'opération apparaît dans l'historique du véhicule</div>
+  </div>
+</div>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">23</span></div>
+</div>
+
+<!-- PAGE 24 : GANTT 1 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.8 – Diagramme de Gantt (1/2)</h1>
+<p>Le diagramme de Gantt ci-dessous présente la planification détaillée du projet sur les 8 semaines de développement (avril–mai 2025). Chaque semaine est divisée en deux demi-semaines pour plus de précision.</p>
+<h2 class="section">Gantt détaillé – Semaines 1 à 4</h2>
+<table class="gantt-table" style="font-size:8pt;"><thead>
+<tr>
+  <th style="width:160px;">Tâche</th>
+  <th colspan="2">Semaine 1</th><th colspan="2">Semaine 2</th>
+  <th colspan="2">Semaine 3</th><th colspan="2">Semaine 4</th>
+</tr>
+<tr>
+  <th></th>
+  <th>S1a</th><th>S1b</th><th>S2a</th><th>S2b</th>
+  <th>S3a</th><th>S3b</th><th>S4a</th><th>S4b</th>
+</tr>
+</thead><tbody>
+<tr><td><strong>Analyse des besoins</strong></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Rédaction CDC</td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><strong>Modélisation MCD</strong></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Traduction MLD</td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>MCT – Processus clés</td><td></td><td></td><td></td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><strong>Mise en place XAMPP</strong></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td></td><td></td><td></td></tr>
+<tr><td>Création BDD + tables</td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td></tr>
+<tr><td>Structure fichiers PHP</td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td></td><td></td></tr>
+<tr><td><strong>Module Authentification</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td></tr>
+<tr><td>Login / Inscription</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td></tr>
+<tr><td>Gestion des sessions</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td></tr>
+</tbody></table>
+<h2 class="section">Légende</h2>
+<div style="display:flex;gap:20px;margin:10px 0;font-size:9.5pt;">
+  <div><span class="gantt-done" style="padding:3px 10px;border-radius:3px;">✓</span> Tâche réalisée</div>
+  <div><span style="background:#f39c12;color:#fff;padding:3px 10px;border-radius:3px;">~</span> Tâche partielle</div>
+  <div><span style="background:#ecf0f1;border:1px solid #ccc;padding:3px 10px;border-radius:3px;">&nbsp;&nbsp;</span> Non commencée</div>
+</div>
+<div class="info-box"><p style="margin:0;">La durée totale du développement est de <strong>8 semaines</strong>, du <strong>7 avril 2025</strong> au <strong>30 mai 2025</strong>, avec une semaine supplémentaire pour la rédaction du rapport et la préparation de la soutenance.</p></div>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">24</span></div>
+</div>
+
+<!-- PAGE 25 : GANTT 2 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.8 – Diagramme de Gantt (2/2)</h1>
+<h2 class="section">Gantt détaillé – Semaines 5 à 8</h2>
+<table class="gantt-table" style="font-size:8pt;"><thead>
+<tr>
+  <th style="width:160px;">Tâche</th>
+  <th colspan="2">Semaine 5</th><th colspan="2">Semaine 6</th>
+  <th colspan="2">Semaine 7</th><th colspan="2">Semaine 8</th>
+</tr>
+<tr>
+  <th></th>
+  <th>S5a</th><th>S5b</th><th>S6a</th><th>S6b</th>
+  <th>S7a</th><th>S7b</th><th>S8a</th><th>S8b</th>
+</tr>
+</thead><tbody>
+<tr><td><strong>Module Véhicules</strong></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>CRUD + upload photo</td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><strong>Module Opérations</strong></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Historique + filtres</td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><strong>Module Rappels</strong></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td><td></td></tr>
+<tr><td>Système notifications</td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td></tr>
+<tr><td><strong>Module Rapports</strong></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td><td></td></tr>
+<tr><td>Graphiques Chart.js</td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td></td><td></td></tr>
+<tr><td><strong>Interface Admin</strong></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td><td></td></tr>
+<tr><td>Google OAuth</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td></td></tr>
+<tr><td><strong>Tests + Corrections</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td></tr>
+<tr><td><strong>Rédaction Rapport PFE</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gantt-done">✓</td><td class="gantt-done">✓</td></tr>
+</tbody></table>
+<h2 class="section">Bilan du respect du planning</h2>
+<table><thead><tr><th>Phase</th><th>Prévu</th><th>Réalisé</th><th>Écart</th></tr></thead><tbody>
+<tr><td>Analyse &amp; Conception</td><td>2 sem.</td><td>2 sem.</td><td>✅ Conforme</td></tr>
+<tr><td>Développement modules</td><td>4 sem.</td><td>4 sem.</td><td>✅ Conforme</td></tr>
+<tr><td>Admin + OAuth + Tests</td><td>1 sem.</td><td>1.5 sem.</td><td>⚠️ +0.5 sem. (OAuth complexe)</td></tr>
+<tr><td>Rapport PFE</td><td>1 sem.</td><td>1 sem.</td><td>✅ Conforme</td></tr>
+</tbody></table>
+<div class="warn-box"><p style="margin:0;"><strong>Point d'attention :</strong> L'intégration de Google OAuth 2.0 sans librairie externe (implémentation manuelle du flux) a nécessité 0.5 semaine supplémentaire en raison des spécificités du protocole. Cette difficulté a été surmontée grâce à la documentation officielle Google.</p></div>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">25</span></div>
+</div>
+
+<!-- PAGE 26 : ENVIRONNEMENT DE DÉVELOPPEMENT -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.9 – Environnement de Développement</h1>
+<h2 class="section">9.1 Stack technique : LAMP sur XAMPP</h2>
+<p>L'application CarMaintenance a été développée sur un environnement <strong>LAMP local</strong> via <strong>XAMPP</strong> (version 8.2.12) sous Windows 11. XAMPP regroupe les composants suivants :</p>
+<table><thead><tr><th>Composant</th><th>Version</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><strong>Apache</strong></td><td>2.4.58</td><td>Serveur HTTP – traitement des requêtes web</td></tr>
+<tr><td><strong>PHP</strong></td><td>8.2.12</td><td>Langage serveur – logique métier</td></tr>
+<tr><td><strong>MySQL</strong></td><td>8.0.33</td><td>SGBD – stockage des données</td></tr>
+<tr><td><strong>phpMyAdmin</strong></td><td>5.2.1</td><td>Interface d'administration de la BDD</td></tr>
+</tbody></table>
+<h2 class="section">9.2 Configuration de config.php</h2>
+<div style="background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;font-family:monospace;font-size:9.5pt;line-height:1.7;margin:12px 0;">
+<span style="color:#569cd6;">&lt;?php</span><br>
+<span style="color:#9cdcfe;">session_start</span>();<br><br>
+<span style="color:#9cdcfe;">$host</span> = <span style="color:#ce9178;">'localhost'</span>;<br>
+<span style="color:#9cdcfe;">$db</span> = <span style="color:#ce9178;">'carmaintenance_database'</span>;<br>
+<span style="color:#9cdcfe;">$user</span> = <span style="color:#ce9178;">'root'</span>;<br>
+<span style="color:#9cdcfe;">$pass</span> = <span style="color:#ce9178;">''</span>;<br>
+<span style="color:#9cdcfe;">$charset</span> = <span style="color:#ce9178;">'utf8mb4'</span>;<br><br>
+<span style="color:#9cdcfe;">$dsn</span> = <span style="color:#ce9178;">"mysql:host=<span style="color:#9cdcfe;">$host</span>;dbname=<span style="color:#9cdcfe;">$db</span>;charset=<span style="color:#9cdcfe;">$charset</span>"</span>;<br>
+<span style="color:#9cdcfe;">$options</span> = [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4fc1ff;">PDO::ATTR_ERRMODE</span> =&gt; <span style="color:#4fc1ff;">PDO::ERRMODE_EXCEPTION</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4fc1ff;">PDO::ATTR_DEFAULT_FETCH_MODE</span> =&gt; <span style="color:#4fc1ff;">PDO::FETCH_ASSOC</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4fc1ff;">PDO::ATTR_EMULATE_PREPARES</span> =&gt; <span style="color:#569cd6;">false</span>,<br>
+];<br><br>
+<span style="color:#9cdcfe;">$pdo</span> = <span style="color:#569cd6;">new</span> <span style="color:#4ec9b0;">PDO</span>(<span style="color:#9cdcfe;">$dsn</span>, <span style="color:#9cdcfe;">$user</span>, <span style="color:#9cdcfe;">$pass</span>, <span style="color:#9cdcfe;">$options</span>);
+</div>
+<h2 class="section">9.3 Éditeur de code et outils de développement</h2>
+<table><thead><tr><th>Outil</th><th>Utilisation</th></tr></thead><tbody>
+<tr><td><strong>Visual Studio Code</strong></td><td>Éditeur principal avec extensions PHP, HTML, CSS</td></tr>
+<tr><td><strong>phpMyAdmin</strong></td><td>Création et gestion de la base de données</td></tr>
+<tr><td><strong>Google Chrome DevTools</strong></td><td>Débogage JavaScript, inspection réseau</td></tr>
+<tr><td><strong>Git (local)</strong></td><td>Suivi des versions du code source</td></tr>
+<tr><td><strong>Postman</strong></td><td>Test des endpoints AJAX/API</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">26</span></div>
+</div>
+
+<!-- PAGE 27 : OUTILS UTILISÉS -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.10 – Outils Utilisés</h1>
+<h2 class="section">10.1 Frameworks et bibliothèques frontend</h2>
+<table><thead><tr><th>Outil</th><th>Version</th><th>Rôle dans le projet</th></tr></thead><tbody>
+<tr><td><strong>Bootstrap</strong></td><td>5.3</td><td>Framework CSS responsive – mise en page, composants UI (cards, modals, navbar, badges)</td></tr>
+<tr><td><strong>jQuery</strong></td><td>3.7</td><td>Manipulation DOM, gestion des événements, appels AJAX simplifiés</td></tr>
+<tr><td><strong>Chart.js</strong></td><td>4.x</td><td>Graphiques interactifs pour les rapports de dépenses (barres, secteurs)</td></tr>
+<tr><td><strong>Font Awesome</strong></td><td>6.x</td><td>Bibliothèque d'icônes vectorielles pour l'interface</td></tr>
+<tr><td><strong>Google Fonts</strong></td><td>–</td><td>Police Roboto pour une typographie moderne</td></tr>
+</tbody></table>
+<h2 class="section">10.2 Outils de conception</h2>
+<table><thead><tr><th>Outil</th><th>Utilisation</th></tr></thead><tbody>
+<tr><td><strong>draw.io</strong></td><td>Création des diagrammes MCD, MCT et schémas d'architecture</td></tr>
+<tr><td><strong>Mockaroo</strong></td><td>Génération de données de test réalistes pour la BDD</td></tr>
+<tr><td><strong>Canva</strong></td><td>Design du logo et des visuels de présentation</td></tr>
+</tbody></table>
+<h2 class="section">10.3 Ressources et documentation</h2>
+<table><thead><tr><th>Ressource</th><th>Utilisation</th></tr></thead><tbody>
+<tr><td>php.net</td><td>Documentation officielle PHP</td></tr>
+<tr><td>dev.mysql.com</td><td>Documentation MySQL</td></tr>
+<tr><td>getbootstrap.com</td><td>Documentation Bootstrap 5</td></tr>
+<tr><td>developers.google.com</td><td>Documentation Google OAuth 2.0</td></tr>
+<tr><td>stackoverflow.com</td><td>Aide aux problèmes techniques spécifiques</td></tr>
+<tr><td>chartjs.org</td><td>Documentation Chart.js</td></tr>
+</tbody></table>
+<h2 class="section">10.4 Gestion de projet</h2>
+<table><thead><tr><th>Outil</th><th>Usage</th></tr></thead><tbody>
+<tr><td><strong>Notion</strong></td><td>Notes, suivi des tâches et documentation personnelle du projet</td></tr>
+<tr><td><strong>Git (local)</strong></td><td>Versioning du code et sauvegarde des états du projet</td></tr>
+</tbody></table>
+<div class="success-box"><p style="margin:0;"><strong>Choix open source :</strong> Tous les outils de développement utilisés sont gratuits et open source, en accord avec la philosophie du projet et les contraintes budgétaires d'un projet académique.</p></div>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">27</span></div>
+</div>
+
+<!-- PAGE 28 : LANGAGES ET FRAMEWORKS 1 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.11 – Langages et Technologies (1/2)</h1>
+<h2 class="section">PHP – Langage serveur principal</h2>
+<p>PHP (Hypertext Preprocessor) est le langage de script côté serveur choisi pour développer la logique métier de CarMaintenance. La version 8.2 apporte de nombreuses améliorations en termes de performance et de sécurité.</p>
+<p><strong>Utilisation dans CarMaintenance :</strong> traitement des formulaires, requêtes BDD via PDO, gestion des sessions, authentification, contrôle d'accès basé sur les rôles, génération de HTML dynamique, et implémentation du flux OAuth 2.0.</p>
+<div style="background:#1e1e1e;color:#d4d4d4;padding:12px;border-radius:6px;font-family:monospace;font-size:9pt;line-height:1.7;margin:10px 0;">
+<span style="color:#6a9955;">// Exemple : requête préparée PDO pour l'authentification</span><br>
+<span style="color:#9cdcfe;">$stmt</span> = <span style="color:#9cdcfe;">$pdo</span>-&gt;prepare(<span style="color:#ce9178;">"SELECT * FROM users WHERE email = ? AND statut = 'actif'"</span>);<br>
+<span style="color:#9cdcfe;">$stmt</span>-&gt;execute([<span style="color:#9cdcfe;">$email</span>]);<br>
+<span style="color:#9cdcfe;">$user</span> = <span style="color:#9cdcfe;">$stmt</span>-&gt;fetch();<br>
+<span style="color:#c586c0;">if</span> (<span style="color:#9cdcfe;">$user</span> &amp;&amp; <span style="color:#dcdcaa;">password_verify</span>(<span style="color:#9cdcfe;">$password</span>, <span style="color:#9cdcfe;">$user</span>[<span style="color:#ce9178;">'mot_de_passe'</span>])) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#9cdcfe;">$_SESSION</span>[<span style="color:#ce9178;">'user_id'</span>] = <span style="color:#9cdcfe;">$user</span>[<span style="color:#ce9178;">'id'</span>];<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#9cdcfe;">$_SESSION</span>[<span style="color:#ce9178;">'role'</span>] = <span style="color:#9cdcfe;">$user</span>[<span style="color:#ce9178;">'role'</span>];<br>
+}
+</div>
+<h2 class="section">MySQL – Système de gestion de base de données</h2>
+<p>MySQL 8.0 est le SGBD relationnel utilisé pour stocker toutes les données de l'application. Son utilisation avec PDO garantit des requêtes préparées sécurisées contre les injections SQL.</p>
+<p><strong>Fonctionnalités MySQL utilisées :</strong> clés étrangères avec ON DELETE CASCADE, vues SQL (VIEW), types ENUM, TIMESTAMP avec DEFAULT CURRENT_TIMESTAMP, index sur les colonnes de recherche fréquentes.</p>
+<h2 class="section">HTML5 – Structure des pages</h2>
+<p>HTML5 est utilisé pour structurer l'ensemble des pages de l'application. Les nouvelles balises sémantiques (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>) améliorent la lisibilité du code et l'accessibilité.</p>
+<p><strong>Fonctionnalités HTML5 utilisées :</strong> formulaires avec validation native (<code>required</code>, <code>type="date"</code>, <code>type="number"</code>), upload de fichiers (<code>type="file"</code>), attributs <code>data-*</code> pour la communication JavaScript/PHP.</p>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">28</span></div>
+</div>
+
+<!-- PAGE 29 : LANGAGES ET FRAMEWORKS 2 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie II</span><span>Analyse et Conception</span></div>
+<h1 class="chapter">II.12 – Langages et Technologies (2/2)</h1>
+<h2 class="section">CSS3 – Mise en forme et responsive design</h2>
+<p>CSS3 assure la mise en forme visuelle de l'application. En combinaison avec Bootstrap 5, il garantit un design moderne, cohérent et entièrement responsive (adaptation automatique à tous les écrans).</p>
+<p><strong>Techniques CSS3 utilisées :</strong> variables CSS (<code>:root</code>), flexbox et grid pour la mise en page, media queries, transitions et animations, dégradés (<code>linear-gradient</code>), box-shadow et border-radius pour un design moderne.</p>
+<h2 class="section">JavaScript / jQuery – Interactivité</h2>
+<p>JavaScript est utilisé pour enrichir l'interface avec des interactions dynamiques. jQuery simplifie la manipulation du DOM et les appels AJAX vers les scripts PHP du dossier <code>actions/</code>.</p>
+<div style="background:#1e1e1e;color:#d4d4d4;padding:12px;border-radius:6px;font-family:monospace;font-size:9pt;line-height:1.7;margin:10px 0;">
+<span style="color:#6a9955;">// Exemple : appel AJAX pour les notifications</span><br>
+<span style="color:#dcdcaa;">$.ajax</span>({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;url: <span style="color:#ce9178;">'actions/notifications.php'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;type: <span style="color:#ce9178;">'POST'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;data: {action: <span style="color:#ce9178;">'get_count'</span>},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;success: <span style="color:#569cd6;">function</span>(response) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#569cd6;">const</span> data = <span style="color:#dcdcaa;">JSON.parse</span>(response);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#dcdcaa;">$</span>(<span style="color:#ce9178;">'#notif-badge'</span>).<span style="color:#dcdcaa;">text</span>(data.count);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+});
+</div>
+<h2 class="section">Bootstrap 5 – Framework CSS responsive</h2>
+<p>Bootstrap 5 offre un système de grille responsive 12 colonnes et de nombreux composants prêts à l'emploi (cards, modals, navbars, badges, alerts) qui accélèrent le développement frontend.</p>
+<h2 class="section">Chart.js – Graphiques interactifs</h2>
+<p>Chart.js est utilisé dans le module Rapports pour générer des graphiques interactifs (barres pour les dépenses mensuelles, secteurs pour la répartition par type d'opération). Les données sont récupérées via AJAX depuis la vue SQL <code>vue_depenses_mensuelles</code>.</p>
+<h2 class="section">Google OAuth 2.0 – Authentification sociale</h2>
+<p>L'intégration de Google OAuth 2.0 permet aux utilisateurs de se connecter avec leur compte Google. Implémentée manuellement (sans librairie externe), elle suit le flux Authorization Code : redirection vers Google → callback → échange du code contre un token → récupération du profil Google.</p>
+<table><thead><tr><th>Technologie</th><th>Catégorie</th><th>Rôle principal</th></tr></thead><tbody>
+<tr><td>PHP 8.2</td><td>Serveur</td><td>Logique métier, sécurité, BDD</td></tr>
+<tr><td>MySQL 8.0</td><td>Base de données</td><td>Stockage et requêtes</td></tr>
+<tr><td>HTML5 / CSS3</td><td>Frontend</td><td>Structure et mise en forme</td></tr>
+<tr><td>JavaScript / jQuery</td><td>Frontend</td><td>Interactivité et AJAX</td></tr>
+<tr><td>Bootstrap 5</td><td>Framework CSS</td><td>Responsive design</td></tr>
+<tr><td>Chart.js</td><td>Bibliothèque JS</td><td>Graphiques et visualisations</td></tr>
+<tr><td>Google OAuth 2.0</td><td>Protocole auth</td><td>Connexion via Google</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Partie II – Analyse et Conception</span><span class="page-num">29</span></div>
+</div>
+
+<!-- PAGE 30 : BANNIÈRE PARTIE 3 -->
+<div class="page" style="padding:0;overflow:hidden;">
+<div class="partie-banner banner-p3">
+  <h1>PARTIE III</h1>
+  <h2>Réalisation</h2>
+  <p>Interfaces &nbsp;·&nbsp; Sécurité &nbsp;·&nbsp; Hébergement &nbsp;·&nbsp; Tests</p>
+  <div class="part-num">III</div>
+</div>
+</div>
+
+<!-- PAGE 31 : AUTHENTIFICATION -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.1 – Page d'Authentification</h1>
+<p>La page d'authentification (<code>auth.php</code>) est le point d'entrée de l'application. Elle propose deux modes de connexion : classique (email + mot de passe) et rapide via Google OAuth 2.0. Elle intègre aussi le formulaire d'inscription pour les nouveaux utilisateurs.</p>
+<h2 class="section">Fonctionnalités de la page</h2>
+<ul>
+  <li>Connexion par email + mot de passe avec vérification bcrypt ;</li>
+  <li>Connexion rapide via bouton "Se connecter avec Google" ;</li>
+  <li>Formulaire d'inscription avec validation côté client et serveur ;</li>
+  <li>Vérification du statut du compte (actif / suspendu / inactif) ;</li>
+  <li>Redirection automatique : admin → <code>admin.php</code>, utilisateur → <code>index.php</code>.</li>
+</ul>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Page d'authentification (auth.php) – vue complète avec le formulaire de connexion, le bouton Google OAuth et le lien vers l'inscription</div>
+  <div class="sc-note">📐 Résolution recommandée : 1366×768 px &nbsp;|&nbsp; 🌐 Navigateur : Google Chrome &nbsp;|&nbsp; 📂 Chemin : http://localhost/car_tune/auth.php</div>
+</div>
+
+<div class="screenshot-box screenshot-box-sm" style="margin-top:10px;">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Formulaire d'inscription visible – rempli avec des données de test pour illustrer la validation des champs</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Onglet "S'inscrire" visible</div>
+</div>
+
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">31</span></div>
+</div>
+
+<!-- PAGE 32 : TABLEAU DE BORD -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.2 – Tableau de Bord Utilisateur</h1>
+<p>Le tableau de bord est la vue principale de l'application (<code>index.php</code>). Il offre une synthèse visuelle des informations importantes : nombre de véhicules, dernières opérations, rappels à venir, et dépenses du mois.</p>
+<h2 class="section">Indicateurs affichés</h2>
+<table><thead><tr><th>Indicateur</th><th>Requête source</th><th>Affichage</th></tr></thead><tbody>
+<tr><td>Nombre de véhicules</td><td>COUNT(*) FROM vehicles WHERE user_id=?</td><td>Carte synthèse bleue</td></tr>
+<tr><td>Opérations ce mois</td><td>COUNT(*) avec filtre MONTH(date_operation)</td><td>Carte synthèse verte</td></tr>
+<tr><td>Dépenses ce mois</td><td>SUM(cout) avec filtre MONTH</td><td>Carte synthèse orange (en MAD)</td></tr>
+<tr><td>Rappels en attente</td><td>COUNT(*) FROM rappels WHERE statut='en_attente'</td><td>Carte synthèse rouge</td></tr>
+<tr><td>Dernières opérations</td><td>SELECT avec JOIN types_operations, LIMIT 5</td><td>Tableau récent</td></tr>
+<tr><td>Rappels urgents</td><td>vue_rappels_actifs triée par date_rappel ASC</td><td>Liste avec badges</td></tr>
+</tbody></table>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Tableau de bord principal avec les 4 cartes de statistiques (véhicules, opérations, dépenses, rappels) et le tableau des dernières opérations. L'application doit avoir des données pour illustrer le dashboard.</div>
+  <div class="sc-note">📐 1366×768 px ou 1920×1080 px &nbsp;|&nbsp; 🌐 http://localhost/car_tune/index.php &nbsp;|&nbsp; Connexion avec un compte ayant des données</div>
+</div>
+
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">32</span></div>
+</div>
+
+<!-- PAGE 33 : GESTION VÉHICULES -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.3 – Gestion des Véhicules</h1>
+<p>La section "Mes Véhicules" affiche l'ensemble des véhicules enregistrés par l'utilisateur sous forme de cartes visuelles. Chaque carte présente les informations essentielles du véhicule et les actions disponibles.</p>
+<h2 class="section">Informations affichées par véhicule</h2>
+<ul>
+  <li>Photo du véhicule (uploadée par l'utilisateur ou image par défaut) ;</li>
+  <li>Marque, modèle et année de fabrication ;</li>
+  <li>Numéro d'immatriculation et type de carburant ;</li>
+  <li>Kilométrage actuel ;</li>
+  <li>Nombre total d'opérations enregistrées ;</li>
+  <li>Boutons : Voir les opérations, Modifier, Supprimer.</li>
+</ul>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Liste des véhicules enregistrés – affichage en cartes (grid) avec au moins 2 véhicules visibles. Chaque carte doit montrer la photo, la marque, le modèle, l'immatriculation et les boutons d'action.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Section "Mes Véhicules" de index.php &nbsp;|&nbsp; Minimum 2 véhicules avec photos</div>
+</div>
+
+<h2 class="section">Suppression sécurisée</h2>
+<div class="warn-box"><p style="margin:0;">La suppression d'un véhicule déclenche une fenêtre de confirmation JavaScript. En base de données, la contrainte ON DELETE CASCADE supprime automatiquement toutes les opérations, rappels et notifications liées au véhicule.</p></div>
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">33</span></div>
+</div>
+
+<!-- PAGE 34 : AJOUT/MODIFICATION VÉHICULE -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.4 – Ajout et Modification d'un Véhicule</h1>
+<p>L'ajout d'un véhicule se fait via un formulaire accessible depuis le bouton "Ajouter un véhicule". La modification est disponible via le bouton "Modifier" de chaque carte véhicule, et redirige vers <code>edit_vehicle.php</code>.</p>
+<h2 class="section">Champs du formulaire d'ajout</h2>
+<table><thead><tr><th>Champ</th><th>Type</th><th>Validation</th></tr></thead><tbody>
+<tr><td>Marque</td><td>Texte</td><td>Obligatoire, max 50 caractères</td></tr>
+<tr><td>Modèle</td><td>Texte</td><td>Obligatoire, max 50 caractères</td></tr>
+<tr><td>Année</td><td>Nombre</td><td>Entre 1900 et l'année actuelle</td></tr>
+<tr><td>Immatriculation</td><td>Texte</td><td>Obligatoire, format libre</td></tr>
+<tr><td>Kilométrage</td><td>Nombre</td><td>Positif ou zéro</td></tr>
+<tr><td>Type de carburant</td><td>Liste déroulante</td><td>Essence / Diesel / Électrique / Hybride / Gaz</td></tr>
+<tr><td>Photo</td><td>Upload fichier</td><td>Formats acceptés : JPG, PNG, GIF – max 5 Mo</td></tr>
+</tbody></table>
+
+<div class="screenshot-box screenshot-box-md">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Formulaire d'ajout d'un véhicule (modal ou page dédiée) avec tous les champs visibles et partiellement remplis pour illustration</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Formulaire add_vehicle visible, idéalement rempli avec une Toyota Corolla 2020</div>
+</div>
+
+<div class="screenshot-box screenshot-box-sm" style="margin-top:10px;">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Page edit_vehicle.php – formulaire de modification avec les données existantes pré-remplies</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; http://localhost/car_tune/edit_vehicle.php?id=1</div>
+</div>
+
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">34</span></div>
+</div>
+
+<!-- PAGE 35 : AJOUT OPÉRATION -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.5 – Enregistrement d'Opérations</h1>
+<p>Le formulaire d'ajout d'opération permet d'enregistrer toute intervention réalisée sur un véhicule. Il est accessible depuis la navigation principale sous "Ajouter une opération".</p>
+<h2 class="section">Champs du formulaire</h2>
+<table><thead><tr><th>Champ</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td>Véhicule</td><td>Liste déroulante</td><td>Sélection parmi les véhicules de l'utilisateur</td></tr>
+<tr><td>Type d'opération</td><td>Liste déroulante</td><td>Alimentée par la table types_operations</td></tr>
+<tr><td>Date de l'opération</td><td>Date</td><td>Date de réalisation (input type="date")</td></tr>
+<tr><td>Kilométrage</td><td>Nombre entier</td><td>Kilométrage au moment de l'opération</td></tr>
+<tr><td>Coût (MAD)</td><td>Décimal</td><td>Coût total en dirhams</td></tr>
+<tr><td>Prestataire</td><td>Texte</td><td>Nom du garage ou mécanicien (optionnel)</td></tr>
+<tr><td>Notes</td><td>Textarea</td><td>Remarques libres (optionnel)</td></tr>
+</tbody></table>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Formulaire d'enregistrement d'une opération de maintenance avec les champs visibles et remplis. Exemple : Vidange d'huile, Toyota Corolla, 50 000 km, 350 MAD, Garage Atlas</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Section "Ajouter Opération" de index.php &nbsp;|&nbsp; Formulaire entièrement rempli</div>
+</div>
+
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">35</span></div>
+</div>
+
+<!-- PAGE 36 : HISTORIQUE -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.6 – Historique des Opérations</h1>
+<p>L'historique des opérations présente l'ensemble des interventions réalisées sur les véhicules de l'utilisateur, avec des options de filtrage et de tri.</p>
+<h2 class="section">Fonctionnalités</h2>
+<ul>
+  <li>Tableau paginé de toutes les opérations enregistrées ;</li>
+  <li>Filtrage par véhicule et par type d'opération ;</li>
+  <li>Affichage : date, véhicule, type d'opération, kilométrage, coût, prestataire ;</li>
+  <li>Icône de type d'opération pour une identification visuelle rapide ;</li>
+  <li>Bouton de suppression avec confirmation.</li>
+</ul>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Historique des opérations avec tableau de 5 à 10 lignes. Colonnes visibles : Date, Véhicule, Type, Kilométrage, Coût, Prestataire. Des données variées (vidange, révision, pneus) doivent être visibles.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Section "Historique" de index.php &nbsp;|&nbsp; Au moins 5 opérations enregistrées préalablement</div>
+</div>
+
+<h2 class="section">Requête SQL utilisée</h2>
+<div style="background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;font-family:monospace;font-size:8.5pt;line-height:1.6;margin:10px 0;">
+SELECT o.*, v.marque, v.modele, v.immatriculation, t.nom as type_nom, t.icone<br>
+FROM operations o<br>
+JOIN vehicles v ON o.vehicle_id = v.id<br>
+JOIN types_operations t ON o.type_id = t.id<br>
+WHERE v.user_id = ?<br>
+ORDER BY o.date_operation DESC
+</div>
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">36</span></div>
+</div>
+
+<!-- PAGE 37 : RAPPELS -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.7 – Rappels d'Entretien</h1>
+<p>Le module de rappels permet à l'utilisateur de planifier des alertes pour les prochaines opérations de maintenance. Un rappel peut être défini par date ou par kilométrage.</p>
+<h2 class="section">Types de déclencheurs</h2>
+<table><thead><tr><th>Type</th><th>Fonctionnement</th><th>Exemple</th></tr></thead><tbody>
+<tr><td><strong>Par date</strong></td><td>Alerte N jours avant la date de rappel</td><td>Révision prévue le 01/06/2025</td></tr>
+<tr><td><strong>Par kilométrage</strong></td><td>Alerte quand le km du véhicule approche du seuil</td><td>Vidange à 50 000 km</td></tr>
+<tr><td><strong>Mixte</strong></td><td>Alerte dès que l'une des deux conditions est remplie</td><td>Pneus : 30 000 km ou juin 2025</td></tr>
+</tbody></table>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Interface des rappels d'entretien avec la liste des rappels planifiés (statuts variés : en_attente, effectué) et le formulaire d'ajout d'un nouveau rappel. Inclure un rappel proche de la date pour montrer la mise en évidence visuelle.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Section "Rappels" de index.php &nbsp;|&nbsp; Minimum 3 rappels avec statuts différents</div>
+</div>
+
+<h2 class="section">Cycle de vie d'un rappel</h2>
+<div style="display:flex;align-items:center;gap:10px;font-size:10pt;margin:10px 0;">
+  <span style="background:#f39c12;color:#fff;padding:5px 12px;border-radius:15px;">en_attente</span>
+  <span style="font-size:14pt;">→</span>
+  <span style="font-size:10pt;color:#555;">[Opération effectuée]</span>
+  <span style="font-size:14pt;">→</span>
+  <span style="background:#27ae60;color:#fff;padding:5px 12px;border-radius:15px;">effectue</span>
+</div>
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">37</span></div>
+</div>
+
+<!-- PAGE 38 : RAPPORTS -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.8 – Rapports et Statistiques</h1>
+<p>Le module de rapports offre une visualisation graphique des données de maintenance. Il utilise Chart.js pour générer des graphiques interactifs alimentés par des données JSON retournées par <code>actions/reports.php</code>.</p>
+<h2 class="section">Graphiques disponibles</h2>
+<table><thead><tr><th>Graphique</th><th>Type</th><th>Source de données</th></tr></thead><tbody>
+<tr><td>Dépenses mensuelles</td><td>Barres verticales</td><td>vue_depenses_mensuelles</td></tr>
+<tr><td>Répartition par type</td><td>Secteurs (camembert)</td><td>SUM(cout) GROUP BY type_id</td></tr>
+<tr><td>Évolution kilométrage</td><td>Ligne</td><td>Historique des opérations triées par date</td></tr>
+<tr><td>Statistiques par véhicule</td><td>Tableau synthèse</td><td>vue_stats_vehicules</td></tr>
+</tbody></table>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Module Rapports avec les graphiques affichés : graphique en barres des dépenses sur 6 mois et graphique en secteurs de répartition par type d'opération. Les graphiques doivent contenir des données réelles.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Section "Rapports" de index.php &nbsp;|&nbsp; Minimum 10 opérations sur plusieurs mois pour des graphiques représentatifs</div>
+</div>
+
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">38</span></div>
+</div>
+
+<!-- PAGE 39 : PROFIL -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.9 – Profil Utilisateur</h1>
+<p>La section profil permet à l'utilisateur de consulter et modifier ses informations personnelles. Elle adapte son affichage selon le mode de connexion (classique ou Google OAuth).</p>
+<h2 class="section">Fonctionnalités</h2>
+<ul>
+  <li>Affichage du nom complet et de l'email ;</li>
+  <li>Photo de profil (depuis Google ou avatar généré par défaut) ;</li>
+  <li>Modification du nom complet ;</li>
+  <li>Changement de mot de passe (affiché uniquement pour les comptes classiques, non OAuth) ;</li>
+  <li>Affichage de la date d'inscription ;</li>
+  <li>Statut de l'abonnement et lien pour contacter l'administrateur.</li>
+</ul>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Page de profil utilisateur complète montrant la photo de profil, les informations personnelles, le formulaire de modification et la section abonnement.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Section "Profil" de index.php &nbsp;|&nbsp; Connecté avec un compte ayant une photo de profil</div>
+</div>
+
+<div class="info-box" style="margin-top:15px;"><p style="margin:0;"><strong>Abonnement :</strong> L'activation d'un abonnement se fait par contact direct avec l'administrateur via l'adresse email indiquée sur la page profil. Aucun paiement en ligne n'est intégré dans la version actuelle.</p></div>
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">39</span></div>
+</div>
+
+<!-- PAGE 40 : NOTIFICATIONS -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.10 – Système de Notifications</h1>
+<p>Le système de notifications alerte l'utilisateur en temps quasi-réel sur les événements importants (rappels d'entretien à venir, actions sur son compte). Le compteur de notifications est mis à jour automatiquement via AJAX toutes les 30 secondes.</p>
+<h2 class="section">Architecture du système</h2>
+<table><thead><tr><th>Composant</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>notifications</code> (table BDD)</td><td>Stockage de toutes les notifications générées</td></tr>
+<tr><td><code>actions/notifications.php</code></td><td>API AJAX : récupérer le nombre, la liste, marquer comme lu</td></tr>
+<tr><td><code>actions/notify_helper.php</code></td><td>Fonctions PHP de création de notifications (appelées par d'autres scripts)</td></tr>
+<tr><td>Badge dans la navbar</td><td>Compteur dynamique des notifications non lues</td></tr>
+<tr><td>Panneau déroulant</td><td>Liste des dernières notifications avec horodatage</td></tr>
+</tbody></table>
+<h2 class="section">Événements déclencheurs</h2>
+<ul>
+  <li>Rappel d'entretien à moins de 7 jours / 500 km du seuil ;</li>
+  <li>Ajout d'une opération par l'administrateur ;</li>
+  <li>Modification du statut du compte utilisateur ;</li>
+  <li>Activation d'un abonnement.</li>
+</ul>
+
+<div class="screenshot-box screenshot-box-md">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Panneau de notifications ouvert (dropdown) depuis la cloche de la barre de navigation, montrant 2-3 notifications avec leurs icônes, titres et dates. Le badge rouge avec le nombre doit être visible.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Cliquer sur l'icône cloche (🔔) dans la navbar &nbsp;|&nbsp; Badge avec chiffre visible (ex: 3 notifications)</div>
+</div>
+
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">40</span></div>
+</div>
+
+<!-- PAGE 41 : ADMIN DASHBOARD -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.11 – Interface Administrateur – Tableau de Bord</h1>
+<p>L'interface administrateur (<code>admin.php</code>) est réservée aux comptes ayant le rôle <code>admin</code>. Elle offre une vue globale de l'activité de la plateforme avec des statistiques générales et un accès à toutes les données.</p>
+<h2 class="section">Statistiques du tableau de bord admin</h2>
+<table><thead><tr><th>Indicateur</th><th>Requête SQL</th></tr></thead><tbody>
+<tr><td>Total utilisateurs</td><td>SELECT COUNT(*) FROM users</td></tr>
+<tr><td>Total véhicules</td><td>SELECT COUNT(*) FROM vehicles</td></tr>
+<tr><td>Total opérations</td><td>SELECT COUNT(*) FROM operations</td></tr>
+<tr><td>Dépenses totales</td><td>SELECT SUM(cout) FROM operations</td></tr>
+<tr><td>Utilisateurs actifs</td><td>SELECT COUNT(*) FROM users WHERE statut='actif'</td></tr>
+</tbody></table>
+<h2 class="section">Sections disponibles</h2>
+<ul>
+  <li>Tableau de bord avec indicateurs globaux ;</li>
+  <li>Liste de tous les utilisateurs avec nombre de véhicules ;</li>
+  <li>Liste de tous les véhicules avec nom du propriétaire ;</li>
+  <li>50 dernières opérations de toute la plateforme ;</li>
+  <li>Journal d'activité (logs_activite) avec IP et user-agent ;</li>
+  <li>Paramètres de l'application (admin_settings).</li>
+</ul>
+
+<div class="screenshot-box screenshot-box-lg">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Tableau de bord administrateur avec les cartes de statistiques globales (nombre d'utilisateurs, véhicules, opérations, dépenses totales) et la navigation des sections admin.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; http://localhost/car_tune/admin.php &nbsp;|&nbsp; Connecté avec le compte admin (role='admin')</div>
+</div>
+
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">41</span></div>
+</div>
+
+<!-- PAGE 42 : ADMIN USERS -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.12 – Interface Administrateur – Gestion des Utilisateurs</h1>
+<p>La section gestion des utilisateurs de l'interface administrateur permet de visualiser, modifier le statut et surveiller l'activité de tous les comptes enregistrés sur la plateforme.</p>
+<h2 class="section">Fonctionnalités de gestion des utilisateurs</h2>
+<table><thead><tr><th>Action</th><th>Description</th><th>Impact</th></tr></thead><tbody>
+<tr><td>Voir la liste</td><td>Tableau de tous les utilisateurs avec nb véhicules</td><td>Lecture seule</td></tr>
+<tr><td>Activer / Désactiver</td><td>Changer le statut (actif/inactif/suspendu)</td><td>UPDATE users SET statut=?</td></tr>
+<tr><td>Voir les logs</td><td>Journal des actions de chaque utilisateur</td><td>SELECT FROM logs_activite</td></tr>
+<tr><td>Gérer abonnements</td><td>Activer ou modifier un abonnement manuellement</td><td>UPDATE subscriptions</td></tr>
+</tbody></table>
+
+<div class="screenshot-box screenshot-box-md">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Section gestion des utilisateurs dans admin.php – tableau listant les utilisateurs avec leurs colonnes : ID, Nom, Email, Rôle, Statut (badge coloré), Nombre de véhicules, Date d'inscription, Actions.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Section "Utilisateurs" de admin.php &nbsp;|&nbsp; Minimum 3 utilisateurs enregistrés</div>
+</div>
+
+<div class="screenshot-box screenshot-box-sm" style="margin-top:10px;">
+  <div class="sc-icon">📸</div>
+  <div class="sc-title">Capture d'écran à ajouter</div>
+  <div class="sc-desc">Journal d'activité (logs_activite) dans l'interface admin – tableau montrant les actions récentes avec date, utilisateur, action effectuée et adresse IP.</div>
+  <div class="sc-note">📐 1366×768 px &nbsp;|&nbsp; Section "Logs d'activité" de admin.php</div>
+</div>
+
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">42</span></div>
+</div>
+
+<!-- PAGE 43 : SÉCURITÉ -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.13 – Sécurité de l'Application</h1>
+<p>La sécurité est un aspect fondamental de CarMaintenance. Plusieurs couches de protection ont été mises en place pour protéger les données des utilisateurs et l'intégrité du système.</p>
+<h2 class="section">Mesures de sécurité implémentées</h2>
+<table><thead><tr><th>Menace</th><th>Solution implémentée</th><th>Code / Méthode</th></tr></thead><tbody>
+<tr><td><strong>Injection SQL</strong></td><td>Requêtes préparées PDO avec paramètres liés</td><td><code>$stmt->prepare()</code> + <code>execute([])</code></td></tr>
+<tr><td><strong>XSS (Cross-Site Scripting)</strong></td><td>Échappement de toutes les sorties HTML</td><td><code>htmlspecialchars($var, ENT_QUOTES)</code></td></tr>
+<tr><td><strong>Mots de passe</strong></td><td>Hachage bcrypt adaptatif</td><td><code>password_hash() / password_verify()</code></td></tr>
+<tr><td><strong>Accès non autorisé</strong></td><td>Vérification de session en début de chaque page</td><td><code>if(!isset($_SESSION['user_id'])) redirect</code></td></tr>
+<tr><td><strong>Élévation de privilèges</strong></td><td>Vérification du rôle pour les pages admin</td><td><code>if($_SESSION['role'] !== 'admin') redirect</code></td></tr>
+<tr><td><strong>Accès inter-utilisateurs</strong></td><td>Vérification propriétaire dans chaque requête</td><td><code>WHERE vehicle_id=? AND user_id=?</code></td></tr>
+<tr><td><strong>Upload malveillant</strong></td><td>Validation type MIME et extension, rename aléatoire</td><td><code>getimagesize(), uniqid()</code></td></tr>
+<tr><td><strong>Fixation de session</strong></td><td>Régénération de l'ID de session après login</td><td><code>session_regenerate_id(true)</code></td></tr>
+</tbody></table>
+<h2 class="section">Exemple : protection contre l'injection SQL</h2>
+<div style="background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;font-family:monospace;font-size:8.5pt;line-height:1.6;margin:10px 0;">
+<span style="color:#6a9955;">// ❌ DANGEREUX – ne jamais faire :</span><br>
+<span style="color:#9cdcfe;">$sql</span> = <span style="color:#ce9178;">"SELECT * FROM users WHERE email = '<span style="color:#c586c0;">$email</span>'"</span>;<br><br>
+<span style="color:#6a9955;">// ✅ SÉCURISÉ – avec PDO préparé :</span><br>
+<span style="color:#9cdcfe;">$stmt</span> = <span style="color:#9cdcfe;">$pdo</span>->prepare(<span style="color:#ce9178;">"SELECT * FROM users WHERE email = ?"</span>);<br>
+<span style="color:#9cdcfe;">$stmt</span>->execute([<span style="color:#9cdcfe;">$_POST</span>[<span style="color:#ce9178;">'email'</span>]]);
+</div>
+<div class="success-box"><p style="margin:0;"><strong>Bilan sécurité :</strong> L'application a été testée contre les vulnérabilités OWASP Top 10 les plus courantes. Aucune injection SQL ou XSS n'a été détectée lors des tests de validation.</p></div>
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">43</span></div>
+</div>
+
+<!-- PAGE 44 : HÉBERGEMENT -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.14 – Hébergement et Déploiement</h1>
+<h2 class="section">14.1 Environnement de développement (actuel)</h2>
+<p>L'application est actuellement hébergée en <strong>local</strong> via XAMPP sur Windows 11. Cette configuration est idéale pour le développement et les tests, mais ne permet pas un accès depuis Internet.</p>
+<table><thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead><tbody>
+<tr><td>URL locale</td><td>http://localhost/car_tune/</td></tr>
+<tr><td>Serveur web</td><td>Apache 2.4.58 (XAMPP)</td></tr>
+<tr><td>PHP</td><td>Version 8.2.12</td></tr>
+<tr><td>MySQL</td><td>Version 8.0.33</td></tr>
+<tr><td>Dossier de l'application</td><td>C:\xampp\htdocs\car_tune\</td></tr>
+</tbody></table>
+<h2 class="section">14.2 Procédure de déploiement en production</h2>
+<p>Pour déployer CarMaintenance sur un serveur de production, les étapes suivantes sont à suivre :</p>
+<ol>
+  <li><strong>Choisir un hébergeur</strong> supportant PHP 8.x et MySQL 8.x (ex: InfinityFree, 000webhost, OVH, DigitalOcean) ;</li>
+  <li><strong>Uploader les fichiers</strong> via FTP/SFTP ou panneau de contrôle cPanel ;</li>
+  <li><strong>Importer la base de données</strong> via phpMyAdmin ou la commande <code>mysql -u root -p &lt; database.sql</code> ;</li>
+  <li><strong>Modifier config.php</strong> avec les paramètres de connexion du serveur de production ;</li>
+  <li><strong>Configurer Google OAuth</strong> : ajouter les nouvelles URLs de callback dans Google Cloud Console ;</li>
+  <li><strong>Activer HTTPS</strong> (obligatoire pour OAuth) via Let's Encrypt (gratuit).</li>
+</ol>
+<h2 class="section">14.3 Recommandations de déploiement</h2>
+<table><thead><tr><th>Aspect</th><th>Recommandation</th></tr></thead><tbody>
+<tr><td>Sécurité</td><td>Activer HTTPS, désactiver display_errors en production</td></tr>
+<tr><td>Performance</td><td>Activer le cache PHP (OPcache), configurer les index MySQL</td></tr>
+<tr><td>Sauvegarde</td><td>Sauvegardes automatiques quotidiennes de la BDD</td></tr>
+<tr><td>Monitoring</td><td>Surveiller les logs Apache et MySQL</td></tr>
+</tbody></table>
+<div class="info-box"><p style="margin:0;"><strong>Prérequis serveur :</strong> PHP ≥ 8.0, MySQL ≥ 5.7, extensions : PDO, PDO_MySQL, GD (pour les images), OpenSSL (pour OAuth), mbstring.</p></div>
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">44</span></div>
+</div>
+
+<!-- PAGE 45 : TESTS 1 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.15 – Tests et Validation (1/2)</h1>
+<p>La phase de tests vise à vérifier que l'application répond correctement aux besoins fonctionnels et non-fonctionnels définis dans le cahier des charges. Les tests ont été réalisés de manière manuelle selon les cas de test définis.</p>
+<h2 class="section">Tests fonctionnels – Module Authentification</h2>
+<table><thead><tr><th>Cas de test</th><th>Données d'entrée</th><th>Résultat attendu</th><th>Résultat obtenu</th></tr></thead><tbody>
+<tr><td>Connexion valide</td><td>Email + MDP corrects, compte actif</td><td>Redirection vers index.php</td><td>✅ Succès</td></tr>
+<tr><td>Connexion – MDP incorrect</td><td>Email correct, MDP erroné</td><td>Message d'erreur, pas de connexion</td><td>✅ Succès</td></tr>
+<tr><td>Connexion – compte suspendu</td><td>Compte avec statut='suspendu'</td><td>Message "compte suspendu"</td><td>✅ Succès</td></tr>
+<tr><td>Inscription valide</td><td>Tous les champs corrects, email unique</td><td>Compte créé, redirection login</td><td>✅ Succès</td></tr>
+<tr><td>Inscription – email existant</td><td>Email déjà utilisé</td><td>Message d'erreur approprié</td><td>✅ Succès</td></tr>
+<tr><td>Accès direct sans session</td><td>URL index.php sans connexion</td><td>Redirection vers auth.php</td><td>✅ Succès</td></tr>
+<tr><td>Connexion Google OAuth</td><td>Compte Google valide</td><td>Connexion réussie, profil Google chargé</td><td>✅ Succès</td></tr>
+</tbody></table>
+<h2 class="section">Tests fonctionnels – Module Véhicules</h2>
+<table><thead><tr><th>Cas de test</th><th>Résultat attendu</th><th>Résultat obtenu</th></tr></thead><tbody>
+<tr><td>Ajout véhicule avec tous les champs</td><td>Véhicule créé, visible dans la liste</td><td>✅ Succès</td></tr>
+<tr><td>Ajout sans champ obligatoire</td><td>Erreur de validation côté client</td><td>✅ Succès</td></tr>
+<tr><td>Upload photo JPG valide</td><td>Photo sauvegardée dans uploads/vehicles/</td><td>✅ Succès</td></tr>
+<tr><td>Upload fichier non-image</td><td>Message d'erreur, upload refusé</td><td>✅ Succès</td></tr>
+<tr><td>Modification d'un véhicule</td><td>Données mises à jour en BDD</td><td>✅ Succès</td></tr>
+<tr><td>Suppression avec CASCADE</td><td>Véhicule + opérations + rappels supprimés</td><td>✅ Succès</td></tr>
+<tr><td>Accès véhicule d'un autre user</td><td>Erreur 403 ou redirection</td><td>✅ Succès</td></tr>
+</tbody></table>
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">45</span></div>
+</div>
+
+<!-- PAGE 46 : TESTS 2 -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance – Partie III</span><span>Réalisation</span></div>
+<h1 class="chapter">III.16 – Tests et Validation (2/2)</h1>
+<h2 class="section">Tests fonctionnels – Modules avancés</h2>
+<table><thead><tr><th>Module</th><th>Cas de test</th><th>Résultat</th></tr></thead><tbody>
+<tr><td rowspan="3"><strong>Opérations</strong></td><td>Enregistrement avec tous les champs</td><td>✅ Succès</td></tr>
+<tr><td>Historique filtré par véhicule</td><td>✅ Succès</td></tr>
+<tr><td>Suppression d'une opération</td><td>✅ Succès</td></tr>
+<tr><td rowspan="3"><strong>Rappels</strong></td><td>Création rappel par date</td><td>✅ Succès</td></tr>
+<tr><td>Notification générée automatiquement</td><td>✅ Succès</td></tr>
+<tr><td>Marquage "effectué"</td><td>✅ Succès</td></tr>
+<tr><td rowspan="2"><strong>Rapports</strong></td><td>Graphique barres dépenses</td><td>✅ Succès</td></tr>
+<tr><td>Graphique secteurs par type</td><td>✅ Succès</td></tr>
+<tr><td rowspan="2"><strong>Admin</strong></td><td>Accès refusé sans rôle admin</td><td>✅ Succès</td></tr>
+<tr><td>Modification statut utilisateur</td><td>✅ Succès</td></tr>
+</tbody></table>
+<h2 class="section">Tests de sécurité</h2>
+<table><thead><tr><th>Type d'attaque testée</th><th>Méthode de test</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>Injection SQL</td><td>Saisie de <code>' OR 1=1 --</code> dans les formulaires</td><td>✅ Bloqué (PDO préparé)</td></tr>
+<tr><td>XSS réfléchi</td><td>Saisie de <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td><td>✅ Neutralisé (htmlspecialchars)</td></tr>
+<tr><td>Accès admin sans droits</td><td>Navigation directe vers admin.php</td><td>✅ Redirection vers auth.php</td></tr>
+<tr><td>Modification données autre user</td><td>Modification de l'ID en POST</td><td>✅ Rejeté (vérif. propriétaire)</td></tr>
+</tbody></table>
+<h2 class="section">Tests de compatibilité navigateur</h2>
+<table><thead><tr><th>Navigateur</th><th>Version testée</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>Google Chrome</td><td>120+</td><td>✅ Compatible</td></tr>
+<tr><td>Mozilla Firefox</td><td>121+</td><td>✅ Compatible</td></tr>
+<tr><td>Microsoft Edge</td><td>120+</td><td>✅ Compatible</td></tr>
+<tr><td>Safari (Mac)</td><td>17+</td><td>✅ Compatible</td></tr>
+<tr><td>Chrome Mobile (Android)</td><td>–</td><td>✅ Responsive OK</td></tr>
+</tbody></table>
+<div class="success-box"><p style="margin:0;"><strong>Bilan des tests :</strong> L'ensemble des cas de test définis ont été exécutés avec succès. L'application répond aux exigences fonctionnelles et non-fonctionnelles du cahier des charges.</p></div>
+<div class="page-footer"><span>Partie III – Réalisation</span><span class="page-num">46</span></div>
+</div>
+
+<!-- PAGE 47 : CONCLUSION -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Conclusion Générale</h1>
+<h2 class="section">Bilan du projet</h2>
+<p>Ce projet de fin d'études nous a permis de concevoir et de développer <strong>CarMaintenance</strong>, une application web complète de gestion de la maintenance automobile. De l'analyse des besoins à la réalisation finale, en passant par la modélisation MERISE et le développement PHP/MySQL, chaque étape a contribué à la construction d'une solution fonctionnelle, sécurisée et utilisable.</p>
+<p>L'application développée remplit l'ensemble des objectifs fixés dans le cahier des charges :</p>
+<div class="success-box"><ul style="margin:0;padding-left:20px;">
+  <li>✅ Gestion multi-véhicules avec photos et informations détaillées ;</li>
+  <li>✅ Enregistrement et historique complet des opérations de maintenance ;</li>
+  <li>✅ Système de rappels automatiques avec notifications en temps quasi-réel ;</li>
+  <li>✅ Rapports de dépenses graphiques alimentés par des vues SQL optimisées ;</li>
+  <li>✅ Authentification sécurisée classique et Google OAuth 2.0 ;</li>
+  <li>✅ Interface administrateur complète avec journal d'activité ;</li>
+  <li>✅ Architecture sécurisée (PDO, bcrypt, protection XSS, contrôle d'accès).</li>
+</ul></div>
+<h2 class="section">Compétences développées</h2>
+<p>Ce projet a été l'occasion de mettre en pratique et d'approfondir de nombreuses compétences acquises durant la formation TSDI :</p>
+<ul>
+  <li><strong>Conception :</strong> application de la méthodologie MERISE (MCD, MLD, MCT), modélisation d'une base de données relationnelle normalisée ;</li>
+  <li><strong>Développement backend :</strong> PHP orienté sécurité, PDO, gestion des sessions, intégration OAuth 2.0 ;</li>
+  <li><strong>Développement frontend :</strong> HTML5/CSS3 responsive, JavaScript/jQuery, Chart.js, Bootstrap 5 ;</li>
+  <li><strong>Base de données :</strong> MySQL avancé (vues SQL, clés étrangères, triggers de cascade) ;</li>
+  <li><strong>Sécurité web :</strong> protection contre les vulnérabilités OWASP les plus courantes ;</li>
+  <li><strong>Gestion de projet :</strong> planification Gantt, approche itérative, documentation technique.</li>
+</ul>
+<h2 class="section">Apport personnel</h2>
+<p>Au-delà des aspects techniques, ce projet m'a appris la rigueur nécessaire au développement d'une application web professionnelle, la gestion des imprévus (notamment lors de l'implémentation d'OAuth 2.0 sans librairie externe), et l'importance d'une documentation complète et structurée.</p>
+<div class="page-footer"><span>Conclusion Générale</span><span class="page-num">47</span></div>
+</div>
+
+<!-- PAGE 48 : PERSPECTIVES -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Perspectives d'Évolution</h1>
+<p>Bien que CarMaintenance soit une application complète et fonctionnelle, plusieurs améliorations et nouvelles fonctionnalités pourraient être envisagées dans le cadre d'une version future.</p>
+<h2 class="section">Évolutions techniques</h2>
+<table><thead><tr><th>Évolution</th><th>Description</th><th>Priorité</th></tr></thead><tbody>
+<tr><td><strong>Application mobile</strong></td><td>Développement d'une application Android/iOS avec React Native ou Flutter, synchronisée avec l'API PHP</td><td>Haute</td></tr>
+<tr><td><strong>API REST</strong></td><td>Transformer le backend en API RESTful pour découpler frontend et backend et faciliter les intégrations</td><td>Haute</td></tr>
+<tr><td><strong>Notifications push</strong></td><td>Notifications push navigateur (Web Push API) ou SMS (Twilio) pour les rappels urgents</td><td>Haute</td></tr>
+<tr><td><strong>Rappels par email</strong></td><td>Envoi d'emails automatiques (PHPMailer/SMTP) pour les rappels d'entretien à venir</td><td>Moyenne</td></tr>
+<tr><td><strong>Export PDF</strong></td><td>Génération de rapports PDF (TCPDF ou DomPDF) pour l'historique et les statistiques</td><td>Moyenne</td></tr>
+<tr><td><strong>Carte géolocalisation</strong></td><td>Intégration d'une carte (Google Maps API / Leaflet) pour localiser les garages à proximité</td><td>Basse</td></tr>
+</tbody></table>
+<h2 class="section">Évolutions fonctionnelles</h2>
+<table><thead><tr><th>Fonctionnalité</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Partage de véhicule</strong></td><td>Permettre à plusieurs membres d'une famille de partager le suivi d'un même véhicule</td></tr>
+<tr><td><strong>Comparaison véhicules</strong></td><td>Tableau comparatif des coûts de maintenance entre plusieurs véhicules</td></tr>
+<tr><td><strong>Intelligence prédictive</strong></td><td>Algorithme de suggestion de maintenance basé sur l'historique et les recommandations constructeur</td></tr>
+<tr><td><strong>Marché de pièces</strong></td><td>Intégration d'un catalogue de pièces avec prix indicatifs et liens vers des fournisseurs</td></tr>
+<tr><td><strong>Module assurance</strong></td><td>Suivi des dates d'expiration d'assurance, vignette et contrôle technique</td></tr>
+</tbody></table>
+<h2 class="section">Évolutions business</h2>
+<ul>
+  <li>Mise en place d'un système d'abonnement en ligne avec paiement intégré (CMI, Maroc ou Stripe) ;</li>
+  <li>Offre B2B pour les entreprises gérant des flottes de véhicules ;</li>
+  <li>Partenariat avec des garages pour offrir des devis directement depuis l'application.</li>
+</ul>
+<div class="page-footer"><span>Perspectives d'Évolution</span><span class="page-num">48</span></div>
+</div>
+
+<!-- PAGE 49 : TABLE DES FIGURES -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Table des Figures</h1>
+<div class="toc-item" style="font-size:10pt;color:#888;border:none;margin-bottom:8px;"><span>Figure</span><span>Page</span></div>
+<div class="toc-item"><span>Figure 1 – Architecture 3-tiers de CarMaintenance</span><span>16</span></div>
+<div class="toc-item"><span>Figure 2 – MCD : Entités Utilisateur, Véhicule, Opération, Type, Rappel, Notification</span><span>18</span></div>
+<div class="toc-item"><span>Figure 3 – MCD : Entités Abonnement, Log d'activité, Paramètres admin</span><span>19</span></div>
+<div class="toc-item"><span>Figure 4 – MLD complet de la base de données CarMaintenance</span><span>22</span></div>
+<div class="toc-item"><span>Figure 5 – MCT : Processus d'enregistrement d'une opération de maintenance</span><span>23</span></div>
+<div class="toc-item"><span>Figure 6 – Diagramme de Gantt semaines 1 à 4</span><span>24</span></div>
+<div class="toc-item"><span>Figure 7 – Diagramme de Gantt semaines 5 à 8</span><span>25</span></div>
+<div class="toc-item"><span>Figure 8 – Périmètre fonctionnel des modules de l'application</span><span>12</span></div>
+<div class="toc-item" style="font-weight:bold;color:#e67e22;margin-top:8px;border-bottom:none;"><span>Captures d'écran (à ajouter par l'auteur)</span><span></span></div>
+<div class="toc-item"><span>Figure 9 – Page d'authentification (login)</span><span>31</span></div>
+<div class="toc-item"><span>Figure 10 – Formulaire d'inscription</span><span>31</span></div>
+<div class="toc-item"><span>Figure 11 – Tableau de bord utilisateur</span><span>32</span></div>
+<div class="toc-item"><span>Figure 12 – Liste des véhicules enregistrés</span><span>33</span></div>
+<div class="toc-item"><span>Figure 13 – Formulaire d'ajout d'un véhicule</span><span>34</span></div>
+<div class="toc-item"><span>Figure 14 – Page de modification d'un véhicule</span><span>34</span></div>
+<div class="toc-item"><span>Figure 15 – Formulaire d'enregistrement d'une opération</span><span>35</span></div>
+<div class="toc-item"><span>Figure 16 – Historique des opérations de maintenance</span><span>36</span></div>
+<div class="toc-item"><span>Figure 17 – Interface des rappels d'entretien</span><span>37</span></div>
+<div class="toc-item"><span>Figure 18 – Rapports graphiques (barres + secteurs)</span><span>38</span></div>
+<div class="toc-item"><span>Figure 19 – Page de profil utilisateur</span><span>39</span></div>
+<div class="toc-item"><span>Figure 20 – Panneau de notifications (dropdown)</span><span>40</span></div>
+<div class="toc-item"><span>Figure 21 – Tableau de bord administrateur</span><span>41</span></div>
+<div class="toc-item"><span>Figure 22 – Gestion des utilisateurs (admin)</span><span>42</span></div>
+<div class="toc-item"><span>Figure 23 – Journal d'activité (logs_activite)</span><span>42</span></div>
+<div class="page-footer"><span>Table des Figures</span><span class="page-num">49</span></div>
+</div>
+
+<!-- PAGE 50 : WEBOGRAPHIE -->
+<div class="page">
+<div class="page-header"><span class="logo-text">CarMaintenance</span><span>Rapport PFE – IMBT Rabat 2025</span></div>
+<h1 class="chapter">Webographie</h1>
+<h2 class="section">Documentation officielle</h2>
+<table><thead><tr><th>#</th><th>Ressource</th><th>URL</th><th>Consulté</th></tr></thead><tbody>
+<tr><td>1</td><td>Documentation officielle PHP</td><td>php.net/docs.php</td><td>Avr–Mai 2025</td></tr>
+<tr><td>2</td><td>Manuel de référence MySQL 8.0</td><td>dev.mysql.com/doc/refman/8.0</td><td>Avr–Mai 2025</td></tr>
+<tr><td>3</td><td>Documentation Bootstrap 5</td><td>getbootstrap.com/docs/5.3</td><td>Avr–Mai 2025</td></tr>
+<tr><td>4</td><td>Documentation Chart.js</td><td>chartjs.org/docs/latest</td><td>Mai 2025</td></tr>
+<tr><td>5</td><td>Documentation jQuery</td><td>api.jquery.com</td><td>Avr–Mai 2025</td></tr>
+<tr><td>6</td><td>Google OAuth 2.0 pour apps Web</td><td>developers.google.com/identity/protocols/oauth2</td><td>Mai 2025</td></tr>
+<tr><td>7</td><td>PDO – PHP Data Objects</td><td>php.net/manual/fr/book.pdo.php</td><td>Avr 2025</td></tr>
+</tbody></table>
+<h2 class="section">Ressources pédagogiques</h2>
+<table><thead><tr><th>#</th><th>Ressource</th><th>URL</th></tr></thead><tbody>
+<tr><td>8</td><td>OpenClassrooms – PHP/MySQL</td><td>openclassrooms.com</td></tr>
+<tr><td>9</td><td>W3Schools – HTML/CSS/PHP/SQL</td><td>w3schools.com</td></tr>
+<tr><td>10</td><td>Stack Overflow – Aide technique</td><td>stackoverflow.com</td></tr>
+<tr><td>11</td><td>MDN Web Docs – JavaScript</td><td>developer.mozilla.org</td></tr>
+<tr><td>12</td><td>OWASP Top 10 – Sécurité web</td><td>owasp.org/www-project-top-ten</td></tr>
+</tbody></table>
+<h2 class="section">Outils utilisés en ligne</h2>
+<table><thead><tr><th>#</th><th>Outil</th><th>URL</th><th>Usage</th></tr></thead><tbody>
+<tr><td>13</td><td>draw.io</td><td>draw.io (diagrams.net)</td><td>Diagrammes MCD, MCT</td></tr>
+<tr><td>14</td><td>Google Cloud Console</td><td>console.cloud.google.com</td><td>Configuration OAuth</td></tr>
+<tr><td>15</td><td>Mockaroo</td><td>mockaroo.com</td><td>Données de test</td></tr>
+<tr><td>16</td><td>Can I Use</td><td>caniuse.com</td><td>Compatibilité navigateurs CSS/JS</td></tr>
+</tbody></table>
+<div style="margin-top:25px;text-align:center;border-top:2px solid #1a3a6b;padding-top:20px;">
+  <p style="font-size:13pt;font-weight:bold;color:#1a3a6b;">— Fin du rapport —</p>
+  <p style="font-size:11pt;color:#555;margin-top:5px;font-style:italic;">CarMaintenance &nbsp;·&nbsp; Projet de Fin d'Études TSDI &nbsp;·&nbsp; IMBT Rabat &nbsp;·&nbsp; Juin 2025</p>
+  <p style="font-size:10pt;color:#777;margin-top:5px;">Zahaifa Noureddine</p>
+</div>
+<div class="page-footer"><span>Webographie</span><span class="page-num">50</span></div>
+</div>
+
+</body>
+</html>
+
